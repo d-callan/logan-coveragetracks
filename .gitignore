@@ -7,4 +7,4 @@ __pycache__/
 # queries.fa IS committed (small generated artifact, 484K) so Vista can
 # git pull and run without network access to NCBI; regenerate per queries/README.md
 make_queries.log
-tracks-vista/
+# tracks-vista/ IS committed: early exploratory phase, transparency over git hygiene — raw aggregated tracks from Vista (small, 1.9M) so collaborators can rerun bin/analyze_tracks.py without cluster access

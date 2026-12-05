@@ -1,0 +1,167 @@
+{
+  "created": "2026-12-05T18:46:39.282802+00:00",
+  "records": {
+    "CTRL_pf_k13": {
+      "global": {
+        "len": 3254,
+        "mean": 46236.007375537796,
+        "median": 42579.0,
+        "p90": 53638.7,
+        "max": 153859.0,
+        "pct_zero": 0.0
+      },
+      "ceiling": {
+        "n_positions": 0,
+        "frac_lowcomplexity": NaN
+      }
+    },
+    "CTRL_pf_var_cluster_chr7": {
+      "global": {
+        "len": 85760,
+        "mean": 44325.31246501866,
+        "median": 42434.5,
+        "p90": 51925.0,
+        "max": 161205.0,
+        "pct_zero": 0.0
+      },
+      "ceiling": {
+        "n_positions": 0,
+        "frac_lowcomplexity": NaN
+      }
+    },
+    "ecoli_NC_000913_3": {
+      "global": {
+        "len": 99976,
+        "mean": 44480.20195847003,
+        "median": 43572.0,
+        "p90": 52636.5,
+        "max": 149315.0,
+        "pct_zero": 0.0
+      },
+      "ceiling": {
+        "n_positions": 0,
+        "frac_lowcomplexity": NaN
+      }
+    },
+    "pf_k13": {
+      "global": {
+        "len": 3254,
+        "mean": 54977.22556853104,
+        "median": 45655.5,
+        "p90": 66350.70000000003,
+        "max": 270783.0,
+        "pct_zero": 0.0
+      },
+      "ceiling": {
+        "n_positions": 53,
+        "frac_lowcomplexity": 1.0
+      },
+      "decile_shifts_vs_ctrl": {
+        "10": 2696.199999999997,
+        "20": 2632.600000000006,
+        "30": 2726.0,
+        "40": 2888.4000000000015,
+        "50": 3076.5,
+        "60": 2993.399999999994,
+        "70": 3509.4999999999927,
+        "80": 4562.800000000003,
+        "90": 12712.00000000003
+      },
+      "median_decile_shift": 2993.399999999994,
+      "feature_overlay": {
+        "5UTR": {
+          "n_positions": 308,
+          "n_masked_lowc": 572,
+          "mean": 48182.28896103896,
+          "median": 44544.0,
+          "p90": 56739.70000000001,
+          "median_shift_vs_ctrl": 2696.0
+        },
+        "CDS": {
+          "n_positions": 1939,
+          "n_masked_lowc": 241,
+          "mean": 46987.92676637442,
+          "median": 45361.0,
+          "p90": 54720.8,
+          "median_shift_vs_ctrl": 2740.0
+        },
+        "3UTR": {
+          "n_positions": 63,
+          "n_masked_lowc": 131,
+          "mean": 44969.42857142857,
+          "median": 44270.0,
+          "p90": 52570.600000000006,
+          "median_shift_vs_ctrl": 1240.0
+        }
+      }
+    },
+    "pf_var_cluster_chr7": {
+      "global": {
+        "len": 85760,
+        "mean": 47925.581331623136,
+        "median": 43704.0,
+        "p90": 54771.100000000006,
+        "max": 268553.0,
+        "pct_zero": 0.0
+      },
+      "ceiling": {
+        "n_positions": 325,
+        "frac_lowcomplexity": 0.9969230769230769
+      },
+      "decile_shifts_vs_ctrl": {
+        "10": 974.9000000000015,
+        "20": 1062.199999999997,
+        "30": 1096.300000000003,
+        "40": 1193.0,
+        "50": 1269.5,
+        "60": 1449.5999999999985,
+        "70": 1542.2999999999956,
+        "80": 1836.0,
+        "90": 2846.100000000006
+      },
+      "median_decile_shift": 1269.5
+    },
+    "phix_NC_001422_1": {
+      "global": {
+        "len": 5362,
+        "mean": 89627.90805669526,
+        "median": 90064.0,
+        "p90": 96021.5,
+        "max": 162962.0,
+        "pct_zero": 0.0
+      },
+      "ceiling": {
+        "n_positions": 0,
+        "frac_lowcomplexity": NaN
+      }
+    },
+    "yeast_NC_001133_9": {
+      "global": {
+        "len": 99976,
+        "mean": 43893.331809634314,
+        "median": 42563.0,
+        "p90": 51689.5,
+        "max": 268394.0,
+        "pct_zero": 0.0
+      },
+      "ceiling": {
+        "n_positions": 23,
+        "frac_lowcomplexity": 0.9565217391304348
+      }
+    },
+    "yeast_NC_001134_8": {
+      "global": {
+        "len": 99976,
+        "mean": 43957.9461870849,
+        "median": 42581.0,
+        "p90": 51689.5,
+        "max": 270783.0,
+        "pct_zero": 0.0
+      },
+      "ceiling": {
+        "n_positions": 78,
+        "frac_lowcomplexity": 0.9871794871794872
+      }
+    }
+  }
+}
