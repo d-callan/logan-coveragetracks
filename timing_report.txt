@@ -1,0 +1,10 @@
+timing test shard=TRANSCRIPTOMIC_INV_20 date=2026-12-05T21:08:19Z
+
+--- 4 Mbp query ---
+wall_seconds 2.010158897
+--- 100 Mbp query ---
+wall_seconds 20.976167707
+
+interpretation guide:
+  ratio ~25x   -> compute-linear, disk not dominant
+  ratio <<25x  -> disk-dominated; extra query length nearly free

@@ -179,3 +179,36 @@ are consistent but answer different questions; both are now documented.
 Also: true-positive coverage is 0.52–0.63, not ~1.0 — RNA-seq breadth is
 depth-limited even in genuinely positive samples. Any future thresholding
 must not assume full coverage.
+
+## Dinucleotide-control verdict + timing cost model (2026-12-05 eve)
+
+**Composition control (bin/dinuc_controls.py, exact dinucleotide preservation
+verified; tracks in tracks-dinuc-vista/, array job 1195493):**
+
+| comparison | mono-ctrl median shift | dinuc-ctrl median shift |
+|---|---|---|
+| pf_k13 − ctrl | +3174 | +3400 |
+| pf_var − ctrl | +1310 | +1292 |
+
+Both shifts SURVIVE dinucleotide-composition control almost unchanged.
+The dinucleotide artifact hypothesis is rejected for these targets — the
+elevated breadth is not a compositional artifact of mononucleotide shuffling.
+Caveat retained: positional heterogeneity is huge (deciles span negative to
+large positive in all comparisons; frac_positive ~0.56-0.61) — the median
+shift is a real but aggregate-level statement, and per-position sign flips
+mean large regions of the var cluster are at/below background. The E. coli
+phantom remains explained differently: that was target/control composition
+MISMATCH (GC-rich target vs AT-rich control), a distinct failure mode from
+shuffle-method artifacts.
+
+**Timing scaling (timing_report.txt, INV_20, seed-fixed random queries):**
+4 Mbp = 2.0s, 100 Mbp = 21.0s, ratio 10.4x (not the 25x of pure compute-linear).
+Decomposition: fixed disk floor ~1-2s + linear compute ~0.20 s/Mbp/shard —
+matches the collaborator's 0.18 s/Mbp estimate almost exactly. Implications:
+- long queries amortize the disk pass; per-Mbp cost drops with length
+- genome-scale cost is predictable: ~10 min/shard for a 3 Gbp query,
+  ~5-6 core-hours across all 34 shards — cheap
+- the REAL constraint at genome scale is output size: 4 bytes/position means
+  ~12 GB per 3 Gbp record. Aggregation and storage, not compute, bound
+  study design. Downsampled or windowed output schemas worth considering
+  before scaling up.
