@@ -1,0 +1,6 @@
+*.fna
+*.fna.gz
+refs/
+queries.fa
+*.out
+__pycache__/
