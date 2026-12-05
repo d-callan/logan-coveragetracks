@@ -2,7 +2,9 @@
 """aggregate_tracks.py — sum per-shard sum-query results into composite
 whole-bin tracks after sumquery_array.slurm completes.
 
-Input:  track_query_out/*.jsonl  (one file per shard, one line per query record)
+Input:  track_query_out/<shard>/<shard>.jsonl  (nested per-shard layout written
+        by sumquery_array.slurm — kmindex refuses pre-existing output dirs,
+        so each shard gets its own directory)
 Output: tracks/<record>.npy      (uint32 per-position composite counts)
         tracks/<record>.meta.json (provenance: shards included, date, versions)
 
@@ -21,7 +23,7 @@ outdir = sys.argv[1] if len(sys.argv) > 1 else 'track_query_out'
 dest = sys.argv[2] if len(sys.argv) > 2 else 'tracks'
 os.makedirs(dest, exist_ok=True)
 
-files = sorted(glob.glob(os.path.join(outdir, '*.jsonl')))
+files = sorted(glob.glob(os.path.join(outdir, '*', '*.jsonl')))
 if not files:
     sys.exit(f'no shard outputs in {outdir}')
 print(f'{len(files)} shard files')
