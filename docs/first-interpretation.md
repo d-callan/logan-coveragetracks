@@ -81,3 +81,33 @@ whose bloom filter hits that k-mer, summed across all INV shards.
 - phiX as a quantitative spike-in yardstick: since input phiX quantity is
   roughly controlled per library, its ~47k breadth may calibrate what
   "present at usable copy number" means in these units.
+
+## Update: reproducible analysis script + k13 feature overlay
+
+`bin/analyze_tracks.py` reproduces every number in this doc from raw tracks:
+`python3 bin/analyze_tracks.py <tracks_dir> queries.fa <pf3d7_gff>` — writes
+`analysis_report.json` into the tracks dir. Committed so collaborators can
+verify rather than trust.
+
+k13 feature overlay (single-exon gene; CDS = track positions 880-3060,
+flanked by 5' and 3' UTRs; low-complexity positions masked):
+
+| region | n unmasked | median shift vs ctrl |
+|---|---|---|
+| 5' UTR | 308 (572 masked!) | +2,696 |
+| CDS | 1,939 (241 masked) | +2,740 |
+| 3' UTR | 63 (131 masked!) | +1,240 |
+
+**The CDS does not stand out from the UTRs.** The +2.7k-sample shift is
+uniform across the whole locus — no exon/CDS enrichment. For a transcriptomic
+bin, spliced-mRNA-driven signal should concentrate in the CDS (or at least the
+exon, which here is the whole span) relative to UTRs only if UTRs were absent
+from mature transcripts — they are not; UTRs are part of the mRNA. So uniform
+coverage across UTR+CDS is still consistent with genuine full-length k13
+transcripts. What it rules OUT is intronic/ncRNA contamination explaining the
+shift — there is no intron here. It does NOT distinguish expression-driven
+breadth from presence-absence: the shift magnitude is roughly constant per
+position, suggesting the ~3k positive samples mostly cover the whole gene
+(i.e. well-covered samples), rather than shallow partial coverage. The UTR
+masking asymmetry is itself a finding: AT-rich UTRs are mostly invisible at
+k=25 (5' UTR 65% masked, 3' UTR 68% masked vs CDS 11%).
