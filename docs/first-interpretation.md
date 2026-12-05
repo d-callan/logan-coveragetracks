@@ -111,3 +111,34 @@ position, suggesting the ~3k positive samples mostly cover the whole gene
 (i.e. well-covered samples), rather than shallow partial coverage. The UTR
 masking asymmetry is itself a finding: AT-rich UTRs are mostly invisible at
 k=25 (5' UTR 65% masked, 3' UTR 68% masked vs CDS 11%).
+
+## Validation update: per-shard backgrounds + normalization (shard_report.json)
+
+`bin/shard_stats.py` run on Vista against the real index.json; report
+committed at `shard_report.json` (reproduce:
+`python3 bin/shard_stats.py logan_sums_work/TRANSCRIPTOMIC_INV/index.json track_query_out shard_report.json`).
+
+**Total bin size: 277,844 samples across 34 shards.** Normalized headline numbers:
+
+- k13 excess ~3k samples ≈ **1.1% of the bin** carries detectable k13
+- phiX excess ~47k ≈ **17% of the bin** carries visible Illumina spike-in
+- saturation ceiling 270,783 = **97.5% of all samples** — (AT)n k-mers are
+  universal in transcriptomic data, final confirmation of the masking rule
+
+**FP structure is regular and predictable.** Per-shard FP fraction
+(control median / shard sample count):
+
+- small shards (n < ~1k): 0.06–0.09
+- large shards (n > ~10k): tight plateau 0.13–0.15
+- scaling follows bloom saturation (big shards pack more k-mers per bloom
+  bit); no shard deviates anomalously from the size-dependent pattern
+- INV_34's 0.500 is small-number noise (n=2 samples, one hit)
+- pooled control medians sum to ~37k vs measured composite mean ~44k —
+  internally consistent (median vs mean of heavy-tailed distribution)
+
+Consequence: the noise floor is heterogeneous across shards but in a
+predictable, size-dependent way. Small shards (INV_2–9, totaling ~150
+samples) are nearly noise-free — several have literally zero background —
+but contribute negligibly to the composite. The k13 uniform decile shift
+cannot be FP structure: FP noise is per-position heavy-tailed, not a
+constant offset.

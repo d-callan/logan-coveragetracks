@@ -1,10 +1,10 @@
 {
-  "created": "2026-12-05T18:57:58.677549+00:00",
+  "created": "2026-12-05T19:00:10.898757+00:00",
   "index_json": "/scratch/10409/dcallan/logan-vista/logan_sums_work/TRANSCRIPTOMIC_INV/index.json",
   "shards": {
     "TRANSCRIPTOMIC_INV_10": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 118,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -19,12 +19,15 @@
         "median": 8.0,
         "mean": 9.683465522277395,
         "p90": 17.0,
-        "max": 59.0
+        "max": 59.0,
+        "median_frac": 0.06779661016949153,
+        "mean_frac": 0.08206326713794403,
+        "p90_frac": 0.1440677966101695
       }
     },
     "TRANSCRIPTOMIC_INV_11": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 301,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -39,12 +42,15 @@
         "median": 27.0,
         "mean": 38.37286269575572,
         "p90": 98.0,
-        "max": 172.0
+        "max": 172.0,
+        "median_frac": 0.08970099667774087,
+        "mean_frac": 0.12748459367360704,
+        "p90_frac": 0.32558139534883723
       }
     },
     "TRANSCRIPTOMIC_INV_12": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 939,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -59,12 +65,15 @@
         "median": 87.0,
         "mean": 103.53810636529086,
         "p90": 165.0,
-        "max": 865.0
+        "max": 865.0,
+        "median_frac": 0.0926517571884984,
+        "mean_frac": 0.11026422403119367,
+        "p90_frac": 0.1757188498402556
       }
     },
     "TRANSCRIPTOMIC_INV_13": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 2318,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -79,12 +88,15 @@
         "median": 278.0,
         "mean": 298.71398881074884,
         "p90": 371.0,
-        "max": 2131.0
+        "max": 2131.0,
+        "median_frac": 0.11993097497842968,
+        "mean_frac": 0.12886712200636274,
+        "p90_frac": 0.16005176876617774
       }
     },
     "TRANSCRIPTOMIC_INV_14": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 2075,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -99,12 +111,15 @@
         "median": 243.0,
         "mean": 270.4195744489631,
         "p90": 371.0,
-        "max": 1784.0
+        "max": 1784.0,
+        "median_frac": 0.11710843373493976,
+        "mean_frac": 0.130322686481428,
+        "p90_frac": 0.17879518072289158
       }
     },
     "TRANSCRIPTOMIC_INV_15": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 1140,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -119,12 +134,15 @@
         "median": 167.0,
         "mean": 191.26385737075066,
         "p90": 300.0,
-        "max": 873.0
+        "max": 873.0,
+        "median_frac": 0.14649122807017545,
+        "mean_frac": 0.1677753134831146,
+        "p90_frac": 0.2631578947368421
       }
     },
     "TRANSCRIPTOMIC_INV_16": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 1144,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -139,12 +157,15 @@
         "median": 171.0,
         "mean": 199.0449030489586,
         "p90": 302.0,
-        "max": 1020.0
+        "max": 1020.0,
+        "median_frac": 0.14947552447552448,
+        "mean_frac": 0.1739902998679708,
+        "p90_frac": 0.263986013986014
       }
     },
     "TRANSCRIPTOMIC_INV_17": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 1572,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -159,12 +180,15 @@
         "median": 234.0,
         "mean": 261.7834947311659,
         "p90": 372.0,
-        "max": 1476.0
+        "max": 1476.0,
+        "median_frac": 0.14885496183206107,
+        "mean_frac": 0.1665289406686806,
+        "p90_frac": 0.2366412213740458
       }
     },
     "TRANSCRIPTOMIC_INV_18": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 2536,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -179,12 +203,15 @@
         "median": 366.0,
         "mean": 407.93612240771114,
         "p90": 566.0,
-        "max": 2476.0
+        "max": 2476.0,
+        "median_frac": 0.1443217665615142,
+        "mean_frac": 0.16085809243206275,
+        "p90_frac": 0.22318611987381703
       }
     },
     "TRANSCRIPTOMIC_INV_19": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 5040,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -199,12 +226,15 @@
         "median": 744.0,
         "mean": 825.142314692071,
         "p90": 1120.0,
-        "max": 4800.0
+        "max": 4800.0,
+        "median_frac": 0.14761904761904762,
+        "mean_frac": 0.16371871323255377,
+        "p90_frac": 0.2222222222222222
       }
     },
     "TRANSCRIPTOMIC_INV_2": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 3,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -219,12 +249,15 @@
         "median": 0.0,
         "mean": 0.0006965196485946031,
         "p90": 0.0,
-        "max": 2.0
+        "max": 2.0,
+        "median_frac": 0.0,
+        "mean_frac": 0.00023217321619820104,
+        "p90_frac": 0.0
       }
     },
     "TRANSCRIPTOMIC_INV_20": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 12008,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -239,12 +272,15 @@
         "median": 1694.0,
         "mean": 1918.809164850473,
         "p90": 2651.0,
-        "max": 11731.0
+        "max": 11731.0,
+        "median_frac": 0.141072618254497,
+        "mean_frac": 0.15979423424804073,
+        "p90_frac": 0.2207694870086609
       }
     },
     "TRANSCRIPTOMIC_INV_21": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 21348,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -259,12 +295,15 @@
         "median": 2880.0,
         "mean": 3306.4411103871303,
         "p90": 4807.0,
-        "max": 20570.0
+        "max": 20570.0,
+        "median_frac": 0.13490725126475547,
+        "mean_frac": 0.15488294502469224,
+        "p90_frac": 0.22517331834363874
       }
     },
     "TRANSCRIPTOMIC_INV_22": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 25460,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -279,12 +318,15 @@
         "median": 3399.0,
         "mean": 3957.2339631968007,
         "p90": 6376.0,
-        "max": 24396.0
+        "max": 24396.0,
+        "median_frac": 0.13350353495679498,
+        "mean_frac": 0.15542945652776122,
+        "p90_frac": 0.2504320502749411
       }
     },
     "TRANSCRIPTOMIC_INV_23": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 23273,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -299,12 +341,15 @@
         "median": 3234.0,
         "mean": 3977.7045408587414,
         "p90": 7174.699999999997,
-        "max": 20917.0
+        "max": 20917.0,
+        "median_frac": 0.13895930907059684,
+        "mean_frac": 0.17091498907999578,
+        "p90_frac": 0.308284277918618
       }
     },
     "TRANSCRIPTOMIC_INV_24_0": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 37664,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -319,12 +364,15 @@
         "median": 5190.0,
         "mean": 6681.305232884714,
         "p90": 12459.0,
-        "max": 34432.0
+        "max": 34432.0,
+        "median_frac": 0.13779736618521665,
+        "mean_frac": 0.177392343693838,
+        "p90_frac": 0.3307933305012744
       }
     },
     "TRANSCRIPTOMIC_INV_25": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 42973,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -339,12 +387,15 @@
         "median": 5914.0,
         "mean": 7145.454288089514,
         "p90": 12507.699999999997,
-        "max": 35878.0
+        "max": 35878.0,
+        "median_frac": 0.13762129709352383,
+        "mean_frac": 0.1662777625041192,
+        "p90_frac": 0.29105950247830026
       }
     },
     "TRANSCRIPTOMIC_INV_26": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 48379,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -359,12 +410,15 @@
         "median": 7033.0,
         "mean": 7737.029647021816,
         "p90": 10681.699999999997,
-        "max": 43599.0
+        "max": 43599.0,
+        "median_frac": 0.14537299241406396,
+        "mean_frac": 0.1599253735509584,
+        "p90_frac": 0.22079207920792074
       }
     },
     "TRANSCRIPTOMIC_INV_27_0": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 36993,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -379,12 +433,15 @@
         "median": 5180.0,
         "mean": 5485.329543667288,
         "p90": 6744.0,
-        "max": 36001.0
+        "max": 36001.0,
+        "median_frac": 0.14002649149839158,
+        "mean_frac": 0.14828020284019378,
+        "p90_frac": 0.18230476036006812
       }
     },
     "TRANSCRIPTOMIC_INV_28": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 9968,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -399,12 +456,15 @@
         "median": 1219.0,
         "mean": 1302.7658570561935,
         "p90": 1652.0,
-        "max": 9445.0
+        "max": 9445.0,
+        "median_frac": 0.12229133226324237,
+        "mean_frac": 0.13069480909472245,
+        "p90_frac": 0.16573033707865167
       }
     },
     "TRANSCRIPTOMIC_INV_29": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 1661,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -419,12 +479,15 @@
         "median": 184.0,
         "mean": 196.7223021097805,
         "p90": 246.0,
-        "max": 1621.0
+        "max": 1621.0,
+        "median_frac": 0.11077664057796509,
+        "mean_frac": 0.11843606388307074,
+        "p90_frac": 0.14810355207706202
       }
     },
     "TRANSCRIPTOMIC_INV_3": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 2,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -439,12 +502,15 @@
         "median": 0.0,
         "mean": 3.3702563641674346e-05,
         "p90": 0.0,
-        "max": 1.0
+        "max": 1.0,
+        "median_frac": 0.0,
+        "mean_frac": 1.6851281820837173e-05,
+        "p90_frac": 0.0
       }
     },
     "TRANSCRIPTOMIC_INV_30": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 464,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -459,12 +525,15 @@
         "median": 42.0,
         "mean": 48.18017390522839,
         "p90": 77.0,
-        "max": 462.0
+        "max": 462.0,
+        "median_frac": 0.09051724137931035,
+        "mean_frac": 0.10383658169230257,
+        "p90_frac": 0.16594827586206898
       }
     },
     "TRANSCRIPTOMIC_INV_31": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 211,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -479,12 +548,15 @@
         "median": 13.0,
         "mean": 17.542566337879435,
         "p90": 32.0,
-        "max": 211.0
+        "max": 211.0,
+        "median_frac": 0.061611374407582936,
+        "mean_frac": 0.08314012482407315,
+        "p90_frac": 0.15165876777251186
       }
     },
     "TRANSCRIPTOMIC_INV_32": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 87,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -499,12 +571,15 @@
         "median": 7.0,
         "mean": 8.446963399015885,
         "p90": 16.0,
-        "max": 87.0
+        "max": 87.0,
+        "median_frac": 0.08045977011494253,
+        "mean_frac": 0.09709153332202167,
+        "p90_frac": 0.1839080459770115
       }
     },
     "TRANSCRIPTOMIC_INV_33": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 28,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -519,12 +594,15 @@
         "median": 2.0,
         "mean": 2.3777270991080055,
         "p90": 6.0,
-        "max": 28.0
+        "max": 28.0,
+        "median_frac": 0.07142857142857142,
+        "mean_frac": 0.08491882496814306,
+        "p90_frac": 0.21428571428571427
       }
     },
     "TRANSCRIPTOMIC_INV_34": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 2,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -539,12 +617,15 @@
         "median": 1.0,
         "mean": 0.8177477700137057,
         "p90": 2.0,
-        "max": 2.0
+        "max": 2.0,
+        "median_frac": 0.5,
+        "mean_frac": 0.40887388500685284,
+        "p90_frac": 1.0
       }
     },
     "TRANSCRIPTOMIC_INV_35": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 1,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -559,12 +640,15 @@
         "median": 0.0,
         "mean": 0.19156537173927696,
         "p90": 1.0,
-        "max": 1.0
+        "max": 1.0,
+        "median_frac": 0.0,
+        "mean_frac": 0.19156537173927696,
+        "p90_frac": 1.0
       }
     },
     "TRANSCRIPTOMIC_INV_4": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 5,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -579,12 +663,15 @@
         "median": 0.0,
         "mean": 6.740512728334869e-05,
         "p90": 0.0,
-        "max": 1.0
+        "max": 1.0,
+        "median_frac": 0.0,
+        "mean_frac": 1.3481025456669738e-05,
+        "p90_frac": 0.0
       }
     },
     "TRANSCRIPTOMIC_INV_5": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 4,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -599,12 +686,15 @@
         "median": 0.0,
         "mean": 0.004145415327925945,
         "p90": 0.0,
-        "max": 3.0
+        "max": 3.0,
+        "median_frac": 0.0,
+        "mean_frac": 0.0010363538319814861,
+        "p90_frac": 0.0
       }
     },
     "TRANSCRIPTOMIC_INV_6": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 8,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -619,12 +709,15 @@
         "median": 0.0,
         "mean": 0.013076594692969646,
         "p90": 0.0,
-        "max": 5.0
+        "max": 5.0,
+        "median_frac": 0.0,
+        "mean_frac": 0.0016345743366212057,
+        "p90_frac": 0.0
       }
     },
     "TRANSCRIPTOMIC_INV_7": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 19,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -639,12 +732,15 @@
         "median": 0.0,
         "mean": 0.12926056575370168,
         "p90": 0.0,
-        "max": 14.0
+        "max": 14.0,
+        "median_frac": 0.0,
+        "mean_frac": 0.0068031876712474565,
+        "p90_frac": 0.0
       }
     },
     "TRANSCRIPTOMIC_INV_8": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 41,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -659,12 +755,15 @@
         "median": 0.0,
         "mean": 0.7522973914215741,
         "p90": 2.0,
-        "max": 31.0
+        "max": 31.0,
+        "median_frac": 0.0,
+        "mean_frac": 0.018348716863940833,
+        "p90_frac": 0.04878048780487805
       }
     },
     "TRANSCRIPTOMIC_INV_9": {
-      "sample_count": null,
-      "sample_count_source": null,
+      "sample_count": 59,
+      "sample_count_source": "nb_samples",
       "records_present": [
         "CTRL_pf_k13",
         "CTRL_pf_var_cluster_chr7",
@@ -679,14 +778,22 @@
         "median": 2.0,
         "mean": 2.00925697081358,
         "p90": 4.0,
-        "max": 39.0
+        "max": 39.0,
+        "median_frac": 0.03389830508474576,
+        "mean_frac": 0.03405520289514542,
+        "p90_frac": 0.06779661016949153
       }
     }
   },
   "totals": {
     "n_shards": 34,
-    "total_samples": 0,
-    "min_shard_samples": null,
-    "max_shard_samples": null
+    "total_samples": 277844,
+    "min_shard_samples": 1,
+    "max_shard_samples": 48379,
+    "fp_frac_per_shard": {
+      "min": 0.0,
+      "median": 0.11394253715645242,
+      "max": 0.5
+    }
   }
 }
