@@ -33,10 +33,13 @@ set -euo pipefail
 GI="$PWD/logan_sums_work/TRANSCRIPTOMIC_INV"
 KMINDEX=$(find "$PWD/kmindex-install" -name kmindex -type f -executable | head -1)
 QUERY_FA="$PWD/queries.fa"
-OUT="$PWD/track_query_out"
-
+# Per-shard output dir: kmindex REFUSES an existing -o directory
+# (CheckFailedError: Directory already exists), and 34 parallel tasks sharing
+# one dir would race — first task creates it, the rest fail. Per-shard dirs
+# sidestep both problems. Sentinel lives inside the shard dir: if kmindex was
+# killed mid-write the dir exists but the sentinel doesn't, and we rm -rf the
+# partial dir before retrying so kmindex sees a clean path.
 [ -f "$QUERY_FA" ] || { echo "FATAL: $QUERY_FA missing — build queries.fa first" >&2; exit 1; }
-mkdir -p "$OUT"
 
 SHARD=$(python3 -c "
 import json
@@ -46,12 +49,22 @@ print(keys[$SLURM_ARRAY_TASK_ID])
 echo "task $SLURM_ARRAY_TASK_ID -> $SHARD"
 echo "start: $(date)"
 
+OUTROOT="$PWD/track_query_out"
+OUT="$OUTROOT/$SHARD"
+
 # skip only if a previous task COMPLETED (sentinel written after validation).
 # A non-empty jsonl alone proves nothing — a killed task can leave it
 # truncated mid-line.
-if [ -f "$OUT/$SHARD.done" ]; then
+if [ -f "$OUT/query.done" ]; then
   echo "$SHARD already queried, skipping"
   exit 0
+fi
+
+# incomplete previous attempt (killed mid-write): remove so kmindex sees a
+# clean output path — it refuses an existing -o directory
+if [ -d "$OUT" ]; then
+  echo "removing incomplete output dir $OUT (no sentinel)"
+  rm -rf "$OUT"
 fi
 
 # verify sums exist for this shard before querying
@@ -73,5 +86,5 @@ for line in open(sys.argv[1]):
 print(f"{sys.argv[1]}: {n} query records OK")
 EOF
 
-touch "$OUT/$SHARD.done"
+touch "$OUT/query.done"
 echo "done: $(date)"
