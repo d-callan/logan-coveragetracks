@@ -50,7 +50,7 @@ def main():
     if not ftp_dir:
         sys.exit(f"FATAL: {accession} not found in refseq assembly summary")
 
-    base = os.path.basename(ftp_dir)
+    base = os.path.basename(ftp_dir.rstrip("/"))
     url = f"{ftp_dir}/{base}_genomic.fna.gz".replace("ftp://", "https://")
     out_fa = os.path.join(outdir, f"{base}.fna")
     print(f"downloading {url}", file=sys.stderr)

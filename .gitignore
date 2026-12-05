@@ -1,6 +1,9 @@
 *.fna
 *.fna.gz
 refs/
-queries.fa
 *.out
 __pycache__/
+
+# queries.fa IS committed (small generated artifact, 484K) so Vista can
+# git pull and run without network access to NCBI; regenerate per queries/README.md
+make_queries.log
