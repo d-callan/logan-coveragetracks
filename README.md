@@ -1,4 +1,4 @@
-# logan-tracks
+# logan-coveragetracks
 
 Per-k-mer breadth tracks from Logan production k-mer indexes, built without
 modifying production data. Evidence layer for OmniPhyl.
@@ -47,7 +47,7 @@ queries/
 ## Vista workflow
 
 ```bash
-git clone <this repo> $SCRATCH/logan-tracks && cd $SCRATCH/logan-tracks
+git clone <this repo> $SCRATCH/logan-coveragetracks && cd $SCRATCH/logan-coveragetracks
 # all slurm scripts are $PWD-dependent: submit from the dir containing
 # logan_sums_work/ (created by setup_and_validate.sh)
 
