@@ -65,9 +65,12 @@ def main():
     index_json, query_out, dest = sys.argv[1], sys.argv[2], sys.argv[3]
 
     idx = json.load(open(index_json))
-    # index.json top level: map shard name -> entry. Be tolerant of nesting.
-    if 'indexes' in idx:
-        idx = idx['indexes']
+    # index.json top level: {'index': {shard: entry}, 'path': ...} in the
+    # observed Logan layout; tolerate 'indexes' or a bare map as well.
+    for key in ('index', 'indexes'):
+        if key in idx and isinstance(idx[key], dict):
+            idx = idx[key]
+            break
 
     report = {'created': datetime.now(timezone.utc).isoformat(),
               'index_json': os.path.abspath(index_json),

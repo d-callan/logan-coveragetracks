@@ -1,0 +1,692 @@
+{
+  "created": "2026-12-05T18:57:58.677549+00:00",
+  "index_json": "/scratch/10409/dcallan/logan-vista/logan_sums_work/TRANSCRIPTOMIC_INV/index.json",
+  "shards": {
+    "TRANSCRIPTOMIC_INV_10": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 8.0,
+        "mean": 9.683465522277395,
+        "p90": 17.0,
+        "max": 59.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_11": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 27.0,
+        "mean": 38.37286269575572,
+        "p90": 98.0,
+        "max": 172.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_12": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 87.0,
+        "mean": 103.53810636529086,
+        "p90": 165.0,
+        "max": 865.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_13": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 278.0,
+        "mean": 298.71398881074884,
+        "p90": 371.0,
+        "max": 2131.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_14": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 243.0,
+        "mean": 270.4195744489631,
+        "p90": 371.0,
+        "max": 1784.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_15": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 167.0,
+        "mean": 191.26385737075066,
+        "p90": 300.0,
+        "max": 873.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_16": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 171.0,
+        "mean": 199.0449030489586,
+        "p90": 302.0,
+        "max": 1020.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_17": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 234.0,
+        "mean": 261.7834947311659,
+        "p90": 372.0,
+        "max": 1476.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_18": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 366.0,
+        "mean": 407.93612240771114,
+        "p90": 566.0,
+        "max": 2476.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_19": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 744.0,
+        "mean": 825.142314692071,
+        "p90": 1120.0,
+        "max": 4800.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_2": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 0.0,
+        "mean": 0.0006965196485946031,
+        "p90": 0.0,
+        "max": 2.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_20": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 1694.0,
+        "mean": 1918.809164850473,
+        "p90": 2651.0,
+        "max": 11731.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_21": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 2880.0,
+        "mean": 3306.4411103871303,
+        "p90": 4807.0,
+        "max": 20570.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_22": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 3399.0,
+        "mean": 3957.2339631968007,
+        "p90": 6376.0,
+        "max": 24396.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_23": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 3234.0,
+        "mean": 3977.7045408587414,
+        "p90": 7174.699999999997,
+        "max": 20917.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_24_0": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 5190.0,
+        "mean": 6681.305232884714,
+        "p90": 12459.0,
+        "max": 34432.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_25": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 5914.0,
+        "mean": 7145.454288089514,
+        "p90": 12507.699999999997,
+        "max": 35878.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_26": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 7033.0,
+        "mean": 7737.029647021816,
+        "p90": 10681.699999999997,
+        "max": 43599.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_27_0": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 5180.0,
+        "mean": 5485.329543667288,
+        "p90": 6744.0,
+        "max": 36001.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_28": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 1219.0,
+        "mean": 1302.7658570561935,
+        "p90": 1652.0,
+        "max": 9445.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_29": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 184.0,
+        "mean": 196.7223021097805,
+        "p90": 246.0,
+        "max": 1621.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_3": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 0.0,
+        "mean": 3.3702563641674346e-05,
+        "p90": 0.0,
+        "max": 1.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_30": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 42.0,
+        "mean": 48.18017390522839,
+        "p90": 77.0,
+        "max": 462.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_31": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 13.0,
+        "mean": 17.542566337879435,
+        "p90": 32.0,
+        "max": 211.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_32": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 7.0,
+        "mean": 8.446963399015885,
+        "p90": 16.0,
+        "max": 87.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_33": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 2.0,
+        "mean": 2.3777270991080055,
+        "p90": 6.0,
+        "max": 28.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_34": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 1.0,
+        "mean": 0.8177477700137057,
+        "p90": 2.0,
+        "max": 2.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_35": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 0.0,
+        "mean": 0.19156537173927696,
+        "p90": 1.0,
+        "max": 1.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_4": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 0.0,
+        "mean": 6.740512728334869e-05,
+        "p90": 0.0,
+        "max": 1.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_5": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 0.0,
+        "mean": 0.004145415327925945,
+        "p90": 0.0,
+        "max": 3.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_6": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 0.0,
+        "mean": 0.013076594692969646,
+        "p90": 0.0,
+        "max": 5.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_7": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 0.0,
+        "mean": 0.12926056575370168,
+        "p90": 0.0,
+        "max": 14.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_8": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 0.0,
+        "mean": 0.7522973914215741,
+        "p90": 2.0,
+        "max": 31.0
+      }
+    },
+    "TRANSCRIPTOMIC_INV_9": {
+      "sample_count": null,
+      "sample_count_source": null,
+      "records_present": [
+        "CTRL_pf_k13",
+        "CTRL_pf_var_cluster_chr7",
+        "ecoli_NC_000913_3",
+        "pf_k13",
+        "pf_var_cluster_chr7",
+        "phix_NC_001422_1",
+        "yeast_NC_001133_9",
+        "yeast_NC_001134_8"
+      ],
+      "background": {
+        "median": 2.0,
+        "mean": 2.00925697081358,
+        "p90": 4.0,
+        "max": 39.0
+      }
+    }
+  },
+  "totals": {
+    "n_shards": 34,
+    "total_samples": 0,
+    "min_shard_samples": null,
+    "max_shard_samples": null
+  }
+}
