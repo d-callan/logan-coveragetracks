@@ -1,0 +1,83 @@
+# First interpretation: TRANSCRIPTOMIC_INV breadth tracks, 2026-12-05
+
+Data: `tracks-vista/` (not committed — regenerate on Vista with
+`aggregate_tracks.py`; this doc records the first analysis of that output).
+8 query records x 34 shards, k=25, counts = per-position number of samples
+whose bloom filter hits that k-mer, summed across all INV shards.
+
+## Headline numbers
+
+| record | mean | median | interpretation |
+|---|---|---|---|
+| CTRL_pf_k13 / CTRL_pf_var | ~46k / ~44k | ~42.5k | bloom-FP + composition background |
+| ecoli / yeast | ~44k | ~43.5k / ~42.6k | at background — clean negatives |
+| **pf_k13** | 55.0k | 45.7k | uniform excess ~+3k over ctrl at EVERY decile |
+| **pf_var_cluster** | 47.9k | 43.7k | smaller uniform excess ~+1.3k, heavier tail |
+| **phix** | 89.6k | 90.1k | ~+47k over background — massive uniform signal |
+
+## Findings
+
+1. **The background is composition-dominated and uniform.** Shuffled controls,
+   yeast, and E. coli all sit at mean ~44k. If the INV bin has ~550k samples,
+   that is consistent with the ~8%/cell FP rate measured on INV_10. Nothing
+   biological is readable below ~44k per position.
+
+2. **phiX is real, widespread contamination.** Uniform ~90k across the whole
+   genome (tight distribution, p90 96k), ~47k samples above background. phiX is
+   the Illumina spike-in — this is not noise, it is a direct measurement of how
+   many transcriptomic samples carry visible phiX. It is also the pipeline's
+   positive control: the end-to-end system detects biology.
+
+3. **k13 has the exact signature of a true-positive population.** The
+   per-decile shift vs its shuffled control is +2.7k to +3.1k across the 10th
+   through 70th percentiles — a *uniform vertical shift*, which is what a
+   constant population of true-positive samples does to every position at
+   once. FP background varies per-position (it is k-mer-specific); true
+   presence does not. Point estimate: **~3k samples in the INV bin carry
+   detectable k13**. The 90th-percentile shift inflates (+12.7k) because the
+   count distribution has a heavy right tail — a subset of positions is much
+   broader, plausibly expression-driven coverage or copy-number-ish effects.
+   Needs positional mapping onto the k13 exon structure next.
+
+4. **The var cluster is elevated but ambiguous.** Uniform shift ~+1.3k — but
+   E. coli, a true negative, shows a +1.1k "shift" against the same control
+   (yeast is +0.1k). Composition mismatch between a sequence and its shuffle
+   control costs order ~1k in these units. The var excess is therefore NOT
+   yet distinguishable from compositional artifact. The dinucleotide-preserving
+   shuffle limitation noted in queries/README.md is now a measured effect,
+   not a theoretical one.
+
+5. **Ceiling positions are 100% low-complexity artifacts.** Every position
+   >200k in every real query (53 in k13, 325 in the var cluster, ~100 in
+   yeast) is a homopolymer or dinucleotide-repeat k-mer ((AT)n, poly-T).
+   Shuffled controls — same composition, runs destroyed — have ZERO such
+   positions. These k-mers hit hundreds of thousands of samples because
+   low-complexity sequence is ubiquitous in transcriptomic data (poly-A tails,
+   AT-rich UTRs, simple repeats). They are uninformative for breadth and must
+   be masked in any downstream analysis. Exact max coincidences across
+   unrelated queries (270,783 in both pf_k13 and yeast chrII) are the same
+   (AT)n k-mers hitting the same saturated sample set.
+
+## Methodological consequences
+
+- **Mask low-complexity k-mers** (<=3 distinct bases per 25-mer, or stricter)
+  before any positional analysis. In AT-rich Plasmodium sequence this removes
+  a large fraction of positions (k13: 944/3254), which is itself a caveat for
+  AT-rich organisms at k=25.
+- **Uniform-shift is the right first statistic**, not mean excess: mean is
+  dominated by ceiling artifacts and tail positions.
+- **The shuffle control needs upgrading to dinucleotide-preserving** for
+  AT-rich targets before claims about var-family breadth. The E. coli offset
+  shows the current control can mislead at the ~1k-samples scale.
+
+## Open questions
+
+- Positional structure of the k13 excess: exons vs introns, UTRs — does
+  breadth track expression? Needs the GFF exon map overlaid on the track.
+- Heavy tail at top positions: expression-level effect (high-expression
+  samples?) or contamination of the bin with non-target species?
+- Absolute sample counts: what fraction of the bin is ~3k samples? Needs the
+  total sample count across the 34 shards (derivable from index metadata).
+- phiX as a quantitative spike-in yardstick: since input phiX quantity is
+  roughly controlled per library, its ~47k breadth may calibrate what
+  "present at usable copy number" means in these units.
