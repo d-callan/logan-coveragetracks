@@ -40,6 +40,13 @@ bin/
   sumindex_array.slurm  array: build sum vectors per shard (DONE 2026-12-05, 34/34)
   sumquery_array.slurm  array: sum-query per shard against queries.fa
   aggregate_tracks.py   sum per-shard results into composite tracks + provenance
+  analyze_tracks.py     reproducible interpretation: stats, ceiling-artifact
+                        characterization, decile shifts, k13 feature overlay
+  extract_targets.py    pull gene/region sequences out of reference fasta+gff
+docs/
+  first-interpretation.md  first analysis writeup — every number reproducible
+tracks-vista/           COMMITTED raw aggregated tracks + analysis_report.json
+                        (small; lets anyone rerun the analysis offline)
 queries/
   README.md             query panel design (targets + controls)
 ```
@@ -62,13 +69,32 @@ python3 bin/fetch_reference.py GCF_000002765.6 refs/   # Pf3D7
 python3 bin/fetch_reference.py GCF_000146045.2 refs/   # yeast
 python3 bin/fetch_reference.py GCF_000005845.2 refs/   # E. coli
 python3 bin/fetch_reference.py GCF_000819615.1 refs/   # phiX174
-# extract k13 + var region, then:
-python3 bin/make_queries.py targets.fa refs/yeast.fna > queries.fa
+# extract k13 + var region, build panel (see queries/README.md for exact cmds);
+# the generated queries.fa is committed, so this step is only needed to
+# regenerate or extend the panel
 
 # 4. query array + aggregation
 sbatch --array=0-33%4 bin/sumquery_array.slurm
-python3 bin/aggregate_tracks.py ...
+python3 bin/aggregate_tracks.py track_query_out tracks   # run from the workdir
+
+# 5. interpretation (also runnable offline on committed tracks-vista/)
+python3 bin/analyze_tracks.py tracks queries.fa refs/GCF_000002765.6_genomic.gff
 ```
+
+## Reproducing the analysis without cluster access
+
+The aggregated tracks are committed (`tracks-vista/`, ~2M) so collaborators
+can verify every number rather than trust this README:
+
+```bash
+git clone <this repo> && cd logan-coveragetracks
+python3 bin/analyze_tracks.py tracks-vista queries.fa
+```
+
+That is the whole thing — the k13 CDS/UTR coordinates are hardcoded in the
+script (documented in its docstring, derived from the GCF_000002765.6 GFF),
+so nothing outside the repo is needed. The optional third argument reserves
+a path to the Pf3D7 GFF for when the overlay generalizes beyond k13.
 
 ## Known sharp edges (all hit in production once)
 

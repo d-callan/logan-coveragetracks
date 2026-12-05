@@ -10,7 +10,8 @@ Inputs:
   1. tracks dir: output of aggregate_tracks.py (<record>.npy per query)
   2. queries.fa: the exact query fasta used for sum-query (positions are
      query-relative; k-mer identity is needed for low-complexity masking)
-  3. Pf3D7 GFF: for the k13 CDS/UTR overlay
+  3. Pf3D7 GFF (optional, currently unused — overlay coordinates are
+     hardcoded below; argument reserved for when the overlay generalizes)
 
 Analyses:
   A. global stats per record
@@ -83,7 +84,10 @@ def stats(a):
 
 
 def main():
-    tracks_dir, queries_fa, gff = sys.argv[1], sys.argv[2], sys.argv[3]
+    tracks_dir, queries_fa = sys.argv[1], sys.argv[2]
+    # argv[3] (Pf3D7 GFF) accepted for forward-compatibility but not yet
+    # parsed — k13 feature coordinates are hardcoded per the docstring,
+    # so the script works on a fresh clone where refs/ does not exist.
     seqs = read_fasta(queries_fa)
     records = sorted(f[:-4] for f in os.listdir(tracks_dir) if f.endswith('.npy'))
     tr = {r: np.load(os.path.join(tracks_dir, r + '.npy')).astype(np.float64) for r in records}
