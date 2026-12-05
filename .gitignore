@@ -8,3 +8,7 @@ __pycache__/
 # git pull and run without network access to NCBI; regenerate per queries/README.md
 make_queries.log
 # tracks-vista/ IS committed: early exploratory phase, transparency over git hygiene — raw aggregated tracks from Vista (small, 1.9M) so collaborators can rerun bin/analyze_tracks.py without cluster access
+# raw per-position positive-sample lists are huge (139MB for INV_20) —
+# regenerate on Vista with validate_exactness.sh; the DERIVED summaries
+# (k13_sample_coverage_*.json, organism_report_*.tsv) are small and committed
+k13_positive_samples*.json

@@ -142,3 +142,40 @@ samples) are nearly noise-free — several have literally zero background —
 but contribute negligibly to the composite. The k13 uniform decile shift
 cannot be FP structure: FP noise is per-position heavy-tailed, not a
 constant offset.
+
+## Validation complete: exactness + per-sample truth (2026-12-05 pm)
+
+`bin/validate_exactness.sh` on two shards, real k13 sequence, 3254 positions each:
+
+- **EXACTNESS PASS 3254/3254 on both INV_10 (118 samples) and INV_20 (12,008
+  samples)** — sum-query counts identical to classical query sample counts at
+  every position, including high-count positions. The sum machinery is
+  bit-exact end to end; the earlier random10k test was only the trivial case.
+- Timing data point: classical query of 12,008 samples / 3,254 k-mers = 16s.
+
+`bin/per_sample_coverage.py` (union is useless — saturates trivially; per-sample
+positional coverage is the discriminating metric):
+
+- **INV_10**: unimodal FP-like distribution (median 0.089 ≈ shard FP fraction),
+  zero samples above 0.5, max 0.187. Consistent with zero true positives —
+  unremarkable at 118 samples × ~1% prevalence.
+- **INV_20**: FP hump centered ~0.18 with occupancy-driven tail to ~0.35, then
+  a GAP, then **7 samples at coverage 0.52–0.63, all in one accession series
+  ERR7222xxx**. `bin/organism_lookup.py` resolves all 7 to **Plasmodium
+  falciparum, single study PRJEB48349** (committed: organism_report_INV20.tsv).
+  Bloom noise cannot produce organism-and-study-coherent clustering —
+  the pipeline detects real biology, full stop.
+
+**Quantitative reinterpretation required.** 7/12,008 strong positives in INV_20
+is ~0.06%, NOT the ~1.1% a naive reading of the track-level +3k uniform shift
+predicted. Resolution: the track integrates over ALL samples, including
+low-breadth positives — a sample carrying plasmodium at low transcript coverage
+elevates every position slightly and consistently but can never be called at
+per-sample level against the FP hump. The +3k shift is therefore best read as
+**aggregate plasmodium presence including weak/low-coverage samples**, while
+per-sample validation can only confirm the strong tail. The two measurements
+are consistent but answer different questions; both are now documented.
+
+Also: true-positive coverage is 0.52–0.63, not ~1.0 — RNA-seq breadth is
+depth-limited even in genuinely positive samples. Any future thresholding
+must not assume full coverage.
