@@ -32,7 +32,7 @@ set -euo pipefail
 
 GI="$PWD/logan_sums_work/TRANSCRIPTOMIC_INV"
 KMINDEX=$(find "$PWD/kmindex-install" -name kmindex -type f -executable | head -1)
-QUERY_FA="$PWD/queries.fa"
+QUERY_FA="${QUERY_FA:-$PWD/queries.fa}"   # env override for supplemental panels
 # Per-shard output dir: kmindex REFUSES an existing -o directory
 # (CheckFailedError: Directory already exists), and 34 parallel tasks sharing
 # one dir would race — first task creates it, the rest fail. Per-shard dirs
@@ -49,7 +49,7 @@ print(keys[$SLURM_ARRAY_TASK_ID])
 echo "task $SLURM_ARRAY_TASK_ID -> $SHARD"
 echo "start: $(date)"
 
-OUTROOT="$PWD/track_query_out"
+OUTROOT="${OUTROOT:-$PWD/track_query_out}"   # env override keeps rerun outputs separate
 OUT="$OUTROOT/$SHARD"
 
 # skip only if a previous task COMPLETED (sentinel written after validation).
