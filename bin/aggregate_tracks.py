@@ -28,26 +28,64 @@ if not files:
     sys.exit(f'no shard outputs in {outdir}')
 print(f'{len(files)} shard files')
 
-# pass 1: collect per-record arrays per shard
-per_record = {}
+# Memory-conscious design, needed for genome-scale panels:
+#   - do NOT json.loads whole lines: a 30 Mb chromosome record becomes ~30M
+#     Python int objects (~1 GB) per line, per shard. Instead extract the
+#     abs array substring and feed it straight to np.fromstring.
+#   - accumulate running uint32 sums per record instead of storing every
+#     shard's array: counts can never exceed total bin samples (277,844),
+#     so uint32 cannot overflow. Peak memory ~= 4 bytes/position summed
+#     across records (~580 MB for the 144 Mbp panel) plus one transient
+#     line parse.
+ABS_TAG = '"abs": ['
+
+
+def parse_record_line(line):
+    """extract (query, abs-array-as-numpy) without json-materializing the array"""
+    # query name is short; find it cheaply. Format: {"index": ..., "query": "NAME", "abs": [...]}
+    qi = line.find('"query"')
+    if qi == -1:
+        return None, None
+    q0 = line.index('"', qi + 7) + 1
+    q1 = line.index('"', q0)
+    name = line[q0:q1]
+    ai = line.find(ABS_TAG)
+    if ai == -1:
+        return name, None
+    a0 = ai + len(ABS_TAG)
+    a1 = line.index(']', a0)
+    arr = np.fromstring(line[a0:a1], sep=',', dtype=np.uint32)
+    return name, arr
+
+
+# pass 1: accumulate running sums + provenance, one shard file at a time
+sums = {}
+lens = {}
+shardsets = {}
+nshards = len(files)
 for fp in files:
     shard = os.path.basename(fp)[:-len('.jsonl')]
     for line in open(fp):
-        rec = json.loads(line)
-        per_record.setdefault(rec['query'], {})[shard] = rec['abs']
+        qry, arr = parse_record_line(line)
+        if qry is None or arr is None:
+            continue
+        if qry in sums:
+            if len(arr) != lens[qry]:
+                print(f'WARNING {qry}: length mismatch in {shard} '
+                      f'({len(arr)} vs {lens[qry]}) — skipping shard for this record')
+                continue
+            sums[qry] += arr
+        else:
+            sums[qry] = arr.astype(np.uint32).copy()
+            lens[qry] = len(arr)
+        shardsets.setdefault(qry, []).append(shard)
 
-nshards = len(files)
-for qry, shardmap in sorted(per_record.items()):
+for qry in sorted(sums):
+    shardmap = shardsets[qry]
     missing = nshards - len(shardmap)
-    lens = {len(a) for a in shardmap.values()}
-    if len(lens) != 1:
-        print(f'SKIP {qry}: inconsistent array lengths across shards: {lens}')
-        continue
-    n = lens.pop()
-    total = np.zeros(n, dtype=np.uint64)
-    for arr in shardmap.values():
-        total += np.asarray(arr, dtype=np.uint64)
-    np.save(os.path.join(dest, f'{qry}.npy'), total.astype(np.uint32))
+    n = lens[qry]
+    total = sums[qry]
+    np.save(os.path.join(dest, f'{qry}.npy'), total)
     meta = {
         'query': qry,
         'length': n,
