@@ -212,3 +212,21 @@ matches the collaborator's 0.18 s/Mbp estimate almost exactly. Implications:
   ~12 GB per 3 Gbp record. Aggregation and storage, not compute, bound
   study design. Downsampled or windowed output schemas worth considering
   before scaling up.
+
+## CRITICAL interpretive context: the bin is TRANSCRIPTOMIC_INV (invertebrate)
+
+Added after the panel run aggregated (2026-12-06). All panel results must be
+read through this lens:
+
+- invertebrate transcriptomes are exactly where vector-stage parasite RNA
+  belongs: plasmodium elevation is biologically PREDICTED for this bin
+  (mosquito transmission stage), not merely validation-consistent
+- Brugia ditto (mosquito vector); bimodal scaffold means now have multiple
+  candidate explanations incl. Wolbachia endosymbiont contigs in the assembly
+- M. tuberculosis at the FP floor = correct negative (vertebrate-specific,
+  no invertebrate stage) — an accidental but useful in-panel negative control
+- SARS-CoV-2 at floor is UNINFORMATIVE from this bin — wrong sample universe
+  regardless of poly-A status; dedicated viral or vertebrate bins are where
+  viral queries belong. Do not cite it as either a positive or negative result
+- bacteria generically: poly-A selection in most RNA-seq biases against
+  non-polyadenylated transcripts even where bacteria ARE present
