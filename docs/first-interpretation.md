@@ -277,3 +277,29 @@ with different composition without a matched-control correction.
   dinucleotide-matched control subtraction (machinery exists:
   bin/dinuc_controls.py) or explicit composition-stratified calibration
 - N-runs must be masked before any downstream consumption
+
+## COMPOSITION-CALIBRATION FEASIBILITY (experiment 2 pilot, 2026-12-07)
+
+Tested whether bloom-FP counts are predictable from kmer composition,
+mtb (correct-negative, pure FP) vs plasmodium chr NC_004331.3.
+
+mtb: no composition dependence (GC bins 0.2-1.0 all mean ~43k,
+dinuc-entropy bins all ~43k, correlations ~0). BUT mtb is compositionally
+narrow (GC-rich, few extreme-AT kmers) so the extreme regime is unsampled.
+
+plasmodium (wide composition range, kmer-AT p10..p90 = 0.68..0.96):
+count is STRONGLY AT-dependent — mean rises 46k (AT 0.5-0.8) to 56k
+(AT 0.9-0.95) to 94k (AT 0.95+), Pearson r = 0.344. The bloom FP rate is
+composition-dependent exactly as hypothesized, in the AT-extreme regime.
+
+KEY: CDS/intergenic ratio WITHIN composition bins collapses to ~1.0
+(1.01/1.00/0.99/0.95 across AT bins 0.6-1.0). The apparent intergenic
+"elevation" from the raw ratio 0.90 is fully explained by intergenic DNA
+being more AT-extreme, not by absence of transcription evidence in CDS.
+Implication either way: raw counts measure composition-driven FP rate;
+any transcription signal must be detected as excess over a
+composition-matched expectation — EITHER dinuc-shuffle controls (exp 1)
+OR a composition calibration model (exp 2). Both experiments now justified.
+Caveat for exp 2: the calibration curve must be estimated organism-agnostic
+(same kmer -> same FP rate regardless of source genome), testable by
+comparing cross-organism counts for identical/similar kmers.
