@@ -22,3 +22,4 @@ panel_genomes/queries_panel.fa
 tracks-panel-vista/
 bedgraph-out/
 bin/ucsc/
+panel_genomes/queries_panel_dinuc.fa
