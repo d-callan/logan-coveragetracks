@@ -330,3 +330,47 @@ calibration (AT-fraction is a coarse descriptor; dinucleotide identity matters
 beyond AT sum) OR cross-reactive conserved sequence. The dinuc-matched control
 experiment (exp 1) is the arbiter: it captures ALL composition effects exactly,
 not just AT fraction. Until then, quantitative residual values are upper bounds.
+
+## EXPERIMENT 1 vs 2: dinuc subtraction lands, rRNA confirmed by convergent evidence (2026-12-07)
+
+Panel-scale exact-dinucleotide control tracks queried/aggregated on Vista
+(220/220 records, 34/34 shards; array wall time ~4 min — 0.2s/Mbp/shard timing
+model confirmed). Per-position subtraction + gene-level z-scoring implemented in
+bin/compare_target_control.py (validated on synthetic injection: planted genes
+z~32 vs noise z<0.2).
+
+CRITICAL CONFOUND FOUND: diff = target - control is positive chromosome-wide
+(null_mean +7.3k in plasmodium). Cause: the dinuc shuffle preserves dinucleotide
+counts globally but HOMOGENIZES composition locally — destroying the real
+genome's AT-rich tracts. Since bloom FP rate is super-linear in local AT content
+(46k at moderate AT vs 94k at extreme AT), concentrating AT in tracts raises the
+genome-wide mean count. Target > control genome-wide even with zero biology.
+Consequence: RAW diff values and z-scores are compositionally confounded per
+gene — genes more AT-rich than their chromosome inherit positive artifactual
+diff; genes LESS AT-rich (like rRNA, AT 0.63-0.72 vs chr ~0.80) are artifactually
+SUPPRESSED.
+
+Composition-adjusted frame (regress diff on gene-vs-chromosome AT deviation,
+slope +72.7k counts/unit AT, R2=0.311 — the homogenization artifact is real and
+large): residuals are the meaningful evidence metric.
+
+RESULT — convergent evidence for real plasmodium transcription signal:
+1. rRNA genes overcome their compositional headwind: MAL5_28S resid_z +5.09,
+   MAL5_18S +4.45, 28S rRNA +3.43 — the strongest cluster of positive residuals,
+   exactly the a-priori expected biology (rRNA dominates transcriptomes even in
+   poly-A libraries). MAL7 copies weaker/mixed — AT-context differs.
+2. Top non-rRNA candidates persist after composition adjustment: PFC0605w
+   (+30.7k resid, top in BOTH experiments), PFI1155w, MAL8P1.52, PFD0485w.
+3. R2=0.311 means 31% of gene-level diff variance is composition alone;
+   residuals after linear AT correction are upper bounds — local homopolymer
+   structure is not captured by AT deviation, so non-rRNA outliers remain
+   candidates, not confirmations. The rRNA result is stronger because the
+   compositional artifact works AGAINST it.
+
+Brugia control reproduction: small-scaffold controls regenerate the elevation
+(control means ~44-52k matching target) — small scaffolds are compositionally
+uniform, shuffle preserves their oddity, elevation confirmed compositional.
+
+Bottom line for omniphyl: gene-level composition-adjusted residuals from
+target-minus-dinuc-control are the evidence metric. rRNA validates the method.
+The candidate list (PFC0605w et al.) is the deliverable for biological follow-up.
