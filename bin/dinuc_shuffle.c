@@ -13,8 +13,23 @@
  * exactly — desirable because the N-run plateau artifact then affects
  * control and target identically and cancels in comparison.
  *
- * Usage: dinuc_shuffle <in.fa> <out.fa> [seed]
+ * Usage: dinuc_shuffle <in.fa> <out.fa> [seed] [window_bp]
  * Output records are named DCTRL_<original name>.
+ *
+ * window_bp > 0: shuffle within non-overlapping fixed windows of that size
+ * instead of whole contigs. Rationale (measured in exp1, see
+ * docs/first-interpretation.md): whole-chromosome shuffling HOMOGENIZES local
+ * composition — the real genome concentrates AT into tracts, the shuffle
+ * spreads it, and since bloom FP rate is super-linear in local AT content the
+ * target-control diff becomes positive genomewide even with zero biology
+ * (+7.3k in plasmodium; 31% of gene-level diff variance explained by
+ * gene-vs-chromosome AT deviation). Windowed shuffling preserves composition
+ * at window resolution, removing this confound at the source instead of
+ * correcting it post-hoc by regression. Trade-off: smaller windows preserve
+ * composition better but shuffle less freely; composition transitions inside
+ * a window are still homogenized, so windows should not be much larger than
+ * typical gene lengths. W=5000 chosen: ~2-3x median plasmodium gene length,
+ * large enough for reliable Eulerian walks.
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -105,12 +120,45 @@ static int shuffle_segment(const char *seg, long len, char *out, int max_restart
     return 0;
 }
 
+
+/* shuffle one record into shuf and write fasta.
+ * window>0: segments are bounded by BOTH non-ACGT chars AND window edges. */
+static void process_record(const char *name, const char *seq, long slen,
+                           char *shuf, FILE *outf, long window) {
+    fprintf(outf, ">DCTRL_%s\n", name);
+    long seg_start = -1;
+    for (long i = 0; i <= slen; i++) {
+        int valid = (i < slen) && bidx(seq[i]) >= 0;
+        /* window boundary forces a segment break */
+        int wbreak = (window > 0) && (i < slen) && (i % window == 0) && seg_start >= 0;
+        if (valid && seg_start < 0) seg_start = i;
+        if ((!valid || wbreak) && seg_start >= 0) {
+            long L = i - seg_start;
+            if (!shuffle_segment(seq + seg_start, L, shuf + seg_start, 200)) {
+                fprintf(stderr, "warning: no Eulerian walk in segment of %s — copying verbatim\n", name);
+                memcpy(shuf + seg_start, seq + seg_start, L);
+            }
+            seg_start = -1;
+            if (valid && !wbreak) { /* unreachable guard, clarity */ }
+            if (valid) seg_start = i; /* restart after window break */
+        }
+        if (i < slen && bidx(seq[i]) < 0) shuf[i] = seq[i];
+    }
+    for (long i = 0; i < slen; i += 60) {
+        long w = slen - i < 60 ? slen - i : 60;
+        fwrite(shuf + i, 1, w, outf);
+        fputc('\n', outf);
+    }
+}
+
 int main(int argc, char **argv) {
     if (argc < 3) {
-        fprintf(stderr, "usage: %s in.fa out.fa [seed]\n", argv[0]);
+        fprintf(stderr, "usage: %s in.fa out.fa [seed] [window_bp]\n", argv[0]);
         return 2;
     }
     if (argc > 3) rng_state = strtoull(argv[3], NULL, 10);
+    long window = 0;
+    if (argc > 4) window = strtol(argv[4], NULL, 10);
 
     FILE *in = fopen(argv[1], "r");
     if (!in) { perror("open input"); return 1; }
@@ -149,27 +197,7 @@ int main(int argc, char **argv) {
         if (linelen > 0 && line[0] == '>') {
             /* flush previous record */
             if (have_record) {
-                fprintf(outf, ">DCTRL_%s\n", name);
-                /* shuffle segments between non-ACGT chars */
-                long seg_start = -1;
-                for (long i = 0; i <= slen; i++) {
-                    int valid = (i < slen) && bidx(seq[i]) >= 0;
-                    if (valid && seg_start < 0) seg_start = i;
-                    if (!valid && seg_start >= 0) {
-                        long L = i - seg_start;
-                        if (!shuffle_segment(seq + seg_start, L, shuf + seg_start, 200)) {
-                            fprintf(stderr, "warning: no Eulerian walk in segment of %s — copying verbatim\n", name);
-                            memcpy(shuf + seg_start, seq + seg_start, L);
-                        }
-                        seg_start = -1;
-                    }
-                    if (i < slen && bidx(seq[i]) < 0) shuf[i] = seq[i];
-                }
-                for (long i = 0; i < slen; i += 60) {
-                    long w = slen - i < 60 ? slen - i : 60;
-                    fwrite(shuf + i, 1, w, outf);
-                    fputc('\n', outf);
-                }
+                process_record(name, seq, slen, shuf, outf, window);
                 nrecords++;
                 if (nrecords % 20 == 0) fprintf(stderr, "%ld records shuffled\n", nrecords);
             }
@@ -192,26 +220,7 @@ int main(int argc, char **argv) {
     }
     /* final record */
     if (have_record) {
-        fprintf(outf, ">DCTRL_%s\n", name);
-        long seg_start = -1;
-        for (long i = 0; i <= slen; i++) {
-            int valid = (i < slen) && bidx(seq[i]) >= 0;
-            if (valid && seg_start < 0) seg_start = i;
-            if (!valid && seg_start >= 0) {
-                long L = i - seg_start;
-                if (!shuffle_segment(seq + seg_start, L, shuf + seg_start, 200)) {
-                    fprintf(stderr, "warning: no Eulerian walk in segment of %s — copying verbatim\n", name);
-                    memcpy(shuf + seg_start, seq + seg_start, L);
-                }
-                seg_start = -1;
-            }
-            if (i < slen && bidx(seq[i]) < 0) shuf[i] = seq[i];
-        }
-        for (long i = 0; i < slen; i += 60) {
-            long w = slen - i < 60 ? slen - i : 60;
-            fwrite(shuf + i, 1, w, outf);
-            fputc('\n', outf);
-        }
+        process_record(name, seq, slen, shuf, outf, window);
         nrecords++;
     }
     fclose(outf);
