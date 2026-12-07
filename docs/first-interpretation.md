@@ -303,3 +303,30 @@ OR a composition calibration model (exp 2). Both experiments now justified.
 Caveat for exp 2: the calibration curve must be estimated organism-agnostic
 (same kmer -> same FP rate regardless of source genome), testable by
 comparing cross-organism counts for identical/similar kmers.
+
+## GENE-LEVEL RESIDUALS: proof of concept + a sensitivity boundary (2026-12-07)
+
+Correct detection unit is the gene, not the position. Per-position FP-noise
+std ~190 counts (binomial across 277k samples) vs real signal of +1 count per
+positive sample — invisible per-position unless hundreds of samples positive.
+Gene-mean over ~1kb divides noise by sqrt(L), making gene-level aggregation
+the sensitivity-sound unit — and it is what omniphyl consumes anyway.
+
+AT-bin calibrated residuals aggregated over 2,916 plasmodium genes >=200bp:
+distribution p5=-4,248 / p50=+217 / p95=+6,297, std 3,422 — roughly symmetric
+heavy tails, mostly noise + calibration error at this stage.
+
+TOP of tail is biologically correct: 3 of top 4 genes are ribosomal RNA
+(MAL5_18S +18.4k, MAL5_28S +18.4k, 28S rRNA +13.5k; gene526/PFC0605w +26.6k).
+rRNA dominates transcriptomes even in poly-A-selected libraries (it's the
+classic contamination species) — exactly what invertebrate samples carrying
+plasmodium should show. Method validated at gene resolution.
+
+SENSITIVITY BOUNDARY: non-rRNA top genes sit at +13k..+18k residual, which
+under the binomial noise model implies ~13k-18k positive samples per position
+(~5-6% of the entire bin). That is implausibly high for plasmodium-specific
+transcription and suggests residual compositional inflation even after AT
+calibration (AT-fraction is a coarse descriptor; dinucleotide identity matters
+beyond AT sum) OR cross-reactive conserved sequence. The dinuc-matched control
+experiment (exp 1) is the arbiter: it captures ALL composition effects exactly,
+not just AT fraction. Until then, quantitative residual values are upper bounds.
