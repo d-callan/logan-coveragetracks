@@ -230,3 +230,50 @@ read through this lens:
   viral queries belong. Do not cite it as either a positive or negative result
 - bacteria generically: poly-A selection in most RNA-seq biases against
   non-polyadenylated transcripts even where bacteria ARE present
+
+## PANEL POSITIONAL ANALYSIS (2026-12-07) — three artifact classes + one negative result
+
+Analysis of the synced tracks-panel-vista (220/220 records, byte-verified vs
+Vista aggregation stats). Raw counts, FP floor ~44k.
+
+### ARTIFACT 1: N-run plateaus (assembly gaps)
+Positions inside N-runs report CONSTANT near-ceiling values (e.g. 265,283
+identical at every position across a 258kb N-run in aspergillus chr7
+NC_007197 446k-705k). N-containing k-mers cannot match anything real, so
+this is a kmindex positional-reporting artifact, not signal. Mean at N
+positions: 265k; mean at real sequence: 43k. The chr7 "elevation" noted in
+the aggregate stats is ENTIRELY this artifact — no biology. Any consumer
+(UCSC viewer, omniphyl) must treat N-run plateaus as missing data. The
+flanks ramp up over ~25bp before the run start, consistent with k-mer
+overlap of the boundary, which IS mechanistically expected — positions
+within k of an N produce no valid k-mer and the handling of those positions
+is what manufactures the plateau.
+
+### ARTIFACT 2: low-complexity spikes
+Brugia small-scaffold elevation (71/196 scaffolds >50k mean) is driven by
+AT-rich simple-repeat k-mers (e.g. TTATTTATTTATTTATTTATTTACT, 0-8% GC),
+NOT by Wolbachia or biology. Hot positions are spiky (median stays ~46k
+while p90 hits 130k). These are the same low-complexity ceiling positions
+identified in validation. Cross-scaffold 25-mer sharing is mostly absent
+(0 shared between top two scaffolds) — not mobile-element driven.
+
+### NEGATIVE RESULT: plasmodium elevation is NOT exon-structure
+The headline test for the omniphyl use case: CDS vs intergenic means
+(NCBI GFF, 13,773 CDS). Genome-wide CDS/intergenic ratio = 0.90 — the
+elevation is slightly INTERGENIC-biased. Several chromosomes show ratios
+0.77-0.79. Plasmodium intergenic sequence is extremely AT-rich, and AT-rich
+k-mers hit the bloom filter more often compositionally. Therefore the
+genome-wide ~20% elevation is (at least mostly) COMPOSITIONAL FP BIAS,
+not transcriptional evidence. The k13 validation remains valid because it
+compared target vs dinucleotide-matched controls at the SAME loci;
+raw per-position track values cannot be interpreted across positions
+with different composition without a matched-control correction.
+
+### implications for consumers
+- raw tracks are honest measurements but NOT position-comparable evidence:
+  a high value at an AT-rich intergenic position means less than the same
+  value in a balanced-composition CDS
+- for omniphyl evidence use, the correction path is per-position
+  dinucleotide-matched control subtraction (machinery exists:
+  bin/dinuc_controls.py) or explicit composition-stratified calibration
+- N-runs must be masked before any downstream consumption

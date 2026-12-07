@@ -17,3 +17,8 @@ k13_positive_samples*.json
 # bin/fetch_panel.py — the pinned accessions live in the committed manifest
 panel_genomes/*.fa
 panel_genomes/queries_panel.fa
+
+# large derived panel artifacts (regenerable)
+tracks-panel-vista/
+bedgraph-out/
+bin/ucsc/
