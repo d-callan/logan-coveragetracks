@@ -374,3 +374,75 @@ uniform, shuffle preserves their oddity, elevation confirmed compositional.
 Bottom line for omniphyl: gene-level composition-adjusted residuals from
 target-minus-dinuc-control are the evidence metric. rRNA validates the method.
 The candidate list (PFC0605w et al.) is the deliverable for biological follow-up.
+
+## 2026-12-07 — Windowed dinuc controls + low-complexity masking: the correction pipeline converges
+
+### Windowed shuffle (W=100) replaces whole-contig shuffle
+
+The whole-contig dinuc shuffle homogenized local composition (exp1 confound).
+`bin/dinuc_shuffle.c` now shuffles within non-overlapping fixed windows; W=100
+was chosen empirically, not arbitrarily:
+
+- estimated within-window FP bias drops monotonically with smaller windows
+  (+3.3k contig → +2.1k W=500 → +1.4k W=100 → +0.9k W=50, plasmodium chr13,
+  using the empirical FP-vs-AT curve)
+- exact 25-mer positional retention must be ~zero or the control reproduces
+  (and thus cancels) real biological signal: W=50 showed retention 4e-4 —
+  rejected. W=100 is the smallest tested window with retention exactly 0.
+- per-window dinuc preservation verified exact (29,252/29,252 windows on chr13).
+
+### What the Vista run showed (panelwdinuc, 34/34 shards)
+
+1. **The genomewide offset barely moved**: median gene null_mean +6,660
+   windowed vs +7,300 whole-contig. The homogenization confound is real but
+   small; most of the offset is NOT artifact — the leading interpretation is
+   real genomewide low-level k-mer presence (pervasive transcription / real
+   sequences matching reads at low levels everywhere, while shuffled k-mers
+   match nothing). Because the empirical null centers by construction, this
+   offset does not bias the ranking — but it means target-minus-control is
+   NOT a zero-centered quantity and should never be interpreted as absolute
+   transcription levels.
+2. **Ranking improved in the right direction even before masking**: 28S rRNA
+   and MAL5_28S entered the top 10 in raw subtraction (previously they only
+   surfaced after ad-hoc AT regression).
+
+### Low-complexity masking — the artifact class no shuffle can fix
+
+Most early top hits carried 24–57bp homopolymer runs. Mechanism identified:
+transcriptomic indexes are full of poly-A tails, so any genomic position whose
+25-mer is dominated by one base matches tail-derived reads — correct data,
+wrong biological source, not gene-specific evidence. No dinuc-preserving
+shuffle can control this because the control itself doesn't reproduce poly-A
+matching (its k-mers are artificial).
+
+Fix implemented in compare_target_control.py (--fasta): mask positions whose
+25-mer has >80% single-base content, in genes AND null windows identically.
+Threshold rationale: pure-A tail k-mers are the extreme; 0.8 catches runs with
+a couple mismatches while masking a median 0.9% of gene positions (p95 5%) —
+surgical. Documented per project convention as a deliberate, arbitrary-but-
+justified threshold.
+
+### Result: biologically coherent ranking with zero organism-specific correction
+
+- ranks 2,3,4 = MAL5_28S (z=5.4), 28S rRNA (z=4.2), MAL5_18S (z=4.1) — the
+  most abundant transcripts in any cell, exactly what should dominate a
+  transcription-evidence metric
+- convergent candidates strengthen: PFI1155w z=6.5 rank 1, PFC0605w z=3.8
+  rank 6 — both with masked fraction ≤5%, so their signal is not
+  low-complexity-driven
+- homopolymer-burdened artifacts properly demoted: PF07_0039 → rank 407,
+  PFD0300w → 150, MAL8P1.52 → 56
+
+### Status of the correction stack (all organism-agnostic, all index-agnostic)
+
+1. dinuc-preserving windowed shuffle control (W=100)
+2. low-complexity k-mer masking before aggregation
+3. gene-level mean diff vs length-matched tiled-window empirical null
+
+Remaining caveats before this is a product:
+- single shuffle realization — no estimate of shuffle-to-shuffle variance
+- empirical null tiles from coordinate zero; a gene can overlap its own null
+  window; positional autocorrelation unmodeled
+- z-scores are not calibrated p-values
+- everything validated on ONE index (TRANSCRIPTOMIC_INV) and mostly ONE
+  organism — cross-index and GC-rich-organism tests still required

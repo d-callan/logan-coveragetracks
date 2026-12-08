@@ -4,12 +4,28 @@ gene-level evidence scoring.
 
 Scientific design, documented per project convention:
 
-WHY SUBTRACTION WORKS HERE: the dinuc control for a record preserves EXACT
-dinucleotide composition at every position scale that matters locally, and
-N-positions are held fixed — so the N-run plateau artifact and the
-composition-driven FP rate affect target and control nearly identically and
-cancel in target-minus-control. What survives the subtraction is, to first
-order, real biological presence plus shuffle noise.
+WHY SUBTRACTION WORKS HERE: the dinuc control shuffles within fixed
+windows (default W=100 in dinuc_shuffle.c), so LOCAL dinucleotide composition
+is preserved exactly per window and N-positions are held fixed. The
+composition-driven FP rate therefore affects target and control nearly
+identically and cancels in target-minus-control. Caveat: the residual
+genomewide offset is NOT zero (~+6.7k median gene null in plasmodium,
+2026-12-07) — most of it is real genomewide low-level k-mer presence
+(pervasive transcription / real sequences matching reads), not artifact.
+The empirical null below absorbs that offset by centering, so what matters
+for ranking is per-gene deviation from the chromosomal baseline.
+
+LOW-COMPLEXITY MASKING (--fasta): transcriptomic indexes contain poly-A
+tails and low-complexity noise, so any genomic position whose 25-mer is
+dominated by one base matches those reads — correct data, wrong biological
+source, and NOT gene-specific evidence. With --fasta, positions whose
+25-mer has >80% single-base content are excluded from gene means AND null
+windows alike. Threshold rationale: poly-A-derived k-mers are pure-A; 0.8
+catches runs with a couple mismatches while masking a median 0.9% of
+plasmodium gene positions (p95 5%) — surgical, not destructive. Effect on
+plasmodium: rRNA (28S/18S) take ranks 2-4, convergent candidates PFI1155w
+(z=6.5) and PFC0605w (z=3.8) stay top-10, homopolymer-burdened artifacts
+drop out of the top ranks.
 
 WHY GENE-LEVEL: per-position FP noise std is ~sqrt(n p (1-p)) across 277k
 samples, thousands of counts wide; real signal is +1 per positive sample.
@@ -75,11 +91,55 @@ def read_gff_genes(gff_path):
     return genes
 
 
-def length_matched_null(diff, nwin, winlen, rng, max_wins=2000):
+def load_fasta(path):
+    """{record_name: sequence}"""
+    seqs, cur = {}, None
+    for line in open(path):
+        line = line.strip()
+        if line.startswith('>'):
+            cur = line[1:].split()[0]
+            seqs[cur] = []
+        elif cur is not None:
+            seqs[cur].append(line)
+    return {k: ''.join(v) for k, v in seqs.items()}
+
+
+def lc_mask(seq, k=25, frac=0.8):
+    """boolean array over k-mer-start positions: True = low complexity (mask).
+    See module docstring for rationale."""
+    a = np.frombuffer(seq.encode(), dtype=np.uint8)
+    n = len(a) - k + 1
+    if n <= 0:
+        return np.zeros(0, dtype=bool)
+    worst = np.zeros(n)
+    for base in (65, 67, 71, 84):  # A C G T
+        b = (a == base).astype(np.int32)
+        cs = np.concatenate([[0], np.cumsum(b)])
+        cnt = cs[k:] - cs[:-k]
+        worst = np.maximum(worst, cnt / k)
+    return worst > frac
+
+
+def masked_mean(arr, mask, s, e):
+    """mean of arr[s:e] over positions not masked; falls back to unmasked
+    mean if too few unmasked positions remain."""
+    seg = arr[s:e]
+    if mask is None:
+        return seg.mean()
+    sm = mask[s:e]
+    if len(sm) < len(seg):
+        sm = np.concatenate([sm, np.zeros(len(seg) - len(sm), dtype=bool)])
+    v = seg[~sm[:len(seg)]]
+    if len(v) <= 30:
+        v = seg
+    return v.mean()
+
+
+def length_matched_null(diff, winlen, rng, mask=None, max_wins=2000):
     """mean(diff) over non-overlapping windows of winlen tiled across the
-    chromosome, excluding windows that are pure-N artifacts is not possible
-    here (no sequence access) — but N-artifact affects target and control
-    identically so diff is already flat-zero there; harmless to include."""
+    chromosome. With mask, each window mean is taken over unmasked positions
+    only, exactly as genes are scored — null and statistic must be computed
+    identically or the z-score is biased."""
     n = len(diff)
     starts = np.arange(0, n - winlen, winlen)
     if len(starts) == 0:
@@ -88,7 +148,7 @@ def length_matched_null(diff, nwin, winlen, rng, max_wins=2000):
         starts = rng.choice(starts, max_wins, replace=False)
     means = np.empty(len(starts))
     for i, s in enumerate(starts):
-        means[i] = diff[s:s + winlen].mean()
+        means[i] = masked_mean(diff, mask, s, s + winlen)
     return means
 
 
@@ -102,9 +162,12 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--min-len', type=int, default=200)
     ap.add_argument('--seed', type=int, default=42)
+    ap.add_argument('--fasta', default=None,
+                    help='panel FASTA for low-complexity masking (recommended)')
     args = ap.parse_args()
 
     rng = np.random.default_rng(args.seed)
+    seqs = load_fasta(args.fasta) if args.fasta else {}
 
     target = {a: v for a, v in load_tracks(args.target_dir).items()}
     control = load_tracks(args.control_dir, strip_prefix='DCTRL_')
@@ -131,6 +194,11 @@ def main():
             continue
         diff = t.astype(np.float64) - c.astype(np.float64)
         chrbase = acc.split('.')[0]
+        # fasta record names carry the organism prefix: organism|accession
+        seqkey = next((k for k in seqs if k.endswith('|' + acc)), None)
+        mask = lc_mask(seqs[seqkey]) if seqkey else None
+        if args.fasta and mask is None:
+            print(f'WARNING {acc}: no fasta record found, scoring unmasked', file=sys.stderr)
         base_mean = diff.mean()
         base_std = diff.std()
         print(f'{acc}: diff mean={base_mean:+,.0f} std={base_std:,.0f}', file=sys.stderr)
@@ -141,8 +209,8 @@ def main():
             e = min(e, len(diff))
             if e - s < args.min_len:
                 continue
-            stat = diff[s:e].mean()
-            null = length_matched_null(diff, None, e - s, rng)
+            stat = masked_mean(diff, mask, s, e)
+            null = length_matched_null(diff, e - s, rng, mask=mask)
             if len(null) < 20:
                 continue
             z = (stat - null.mean()) / null.std() if null.std() > 0 else 0.0
