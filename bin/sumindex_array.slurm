@@ -30,8 +30,13 @@ set -euo pipefail
 
 KMINDEX=$(find "$PWD/kmindex-install" -name kmindex -type f -executable | head -1)
 [ -n "$KMINDEX" ] || { echo "FATAL: no kmindex binary under $PWD/kmindex-install — wrong submit dir?" >&2; exit 1; }
-GI="$PWD/logan_sums_work/TRANSCRIPTOMIC_INV"
-[ -f "$GI/index.json" ] || { echo "FATAL: $GI/index.json missing — run setup_and_validate.sh first" >&2; exit 1; }
+INDEX="${INDEX:-TRANSCRIPTOMIC_INV}"
+GI="$PWD/logan_sums_work/$INDEX"
+if [ ! -f "$GI/index.json" ]; then
+  echo "index.json not present locally — copying from $SRC"
+  mkdir -p "$GI"
+  cp "$SRC/index.json" "$GI/index.json" || { echo "FATAL: cannot copy $SRC/index.json" >&2; exit 1; }
+fi
 
 # shard list straight from index.json — order-stable via jq keys_unsorted
 SHARD=$(python3 -c "
@@ -47,7 +52,7 @@ echo "start: $(date)"
 # shard's hash.info+repartition from index.json regardless of -n target.
 # Missing shards -> bare 'std::exception' (verified by local repro).
 # (idempotent; normally already done by setup_and_validate.sh)
-SRC=/scratch/projects/BRC_analytics/logan_index_data/TRANSCRIPTOMIC_INV
+SRC=/scratch/projects/BRC_analytics/logan_index_data/$INDEX
 # SRC=/corral/projects/MCB25044/index_data/TRANSCRIPTOMIC_INV  # x86/corral variant
 python3 -c "
 import json
