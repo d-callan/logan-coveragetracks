@@ -24,3 +24,4 @@ bedgraph-out/
 bin/ucsc/
 panel_genomes/queries_panel_dinuc.fa
 panel_genomes/queries_panel_wdinuc.fa
+panel_genomes/queries_panel_wdinuc_s2.fa
