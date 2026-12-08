@@ -32,6 +32,7 @@ KMINDEX=$(find "$PWD/kmindex-install" -name kmindex -type f -executable | head -
 [ -n "$KMINDEX" ] || { echo "FATAL: no kmindex binary under $PWD/kmindex-install — wrong submit dir?" >&2; exit 1; }
 INDEX="${INDEX:-TRANSCRIPTOMIC_INV}"
 GI="$PWD/logan_sums_work/$INDEX"
+SRC=/scratch/projects/BRC_analytics/logan_index_data/$INDEX
 if [ ! -f "$GI/index.json" ]; then
   echo "index.json not present locally — copying from $SRC"
   mkdir -p "$GI"
@@ -52,7 +53,6 @@ echo "start: $(date)"
 # shard's hash.info+repartition from index.json regardless of -n target.
 # Missing shards -> bare 'std::exception' (verified by local repro).
 # (idempotent; normally already done by setup_and_validate.sh)
-SRC=/scratch/projects/BRC_analytics/logan_index_data/$INDEX
 # SRC=/corral/projects/MCB25044/index_data/TRANSCRIPTOMIC_INV  # x86/corral variant
 python3 -c "
 import json
