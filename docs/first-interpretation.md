@@ -446,3 +446,33 @@ Remaining caveats before this is a product:
 - z-scores are not calibrated p-values
 - everything validated on ONE index (TRANSCRIPTOMIC_INV) and mostly ONE
   organism — cross-index and GC-rich-organism tests still required
+
+## 2026-12-07 (cont.) — Cross-organism validation within the panel
+
+Same pipeline, zero parameter changes, four organisms of wildly different
+base composition (all in TRANSCRIPTOMIC_INV):
+
+| organism | composition | median null_mean | median z | positive control |
+|---|---|---|---|---|
+| plasmodium | very AT-rich | +4,577 | -0.24 | 28S/18S rRNA at ranks 2-4 (z 4-5) |
+| brugia | AT-rich | +693 | -0.13 | rRNA ABSENT (see below) |
+| aspergillus | balanced | +39 | -0.07 | rRNA 15x enriched (18% at z>2 vs 1.2% bg, top z=26); act1 (actin) z=13 |
+| mycobacterium | GC-rich | +47 | -0.04 | rrs/rrl = ranks 1-2 at z=41/24, next gene z=2.5 — total separation |
+
+Reads:
+1. **The offset is composition-driven and the empirical null absorbs it
+   without tuning**: null_mean spans +4.5k → +39 across organisms while
+   median z stays near zero everywhere. The statistic is self-calibrating
+   per organism — exactly what a generalizable method requires.
+2. **GC-rich organisms are the easy case**: near-zero offset, tiny false-
+   positive inflation, and rRNA dominates by an order of magnitude.
+3. **The AT-rich confound is mostly an AT problem**, not a uniform bloom
+   artifact — consistent with the FP-vs-AT curve measured in exp1.
+4. **rRNA is not a universal positive control**: brugia shows strong gene-
+   level sensitivity (top z=24 across real genes) yet near-zero rRNA signal
+   (median z +0.08). Likely library-prep reality — most RNA-seq in the index
+   is poly-A-selected or rRNA-depleted, and whether rRNA fragments appear
+   varies by organism/sample. Validation metrics must therefore use
+   organism-appropriate positive controls, not assume rRNA everywhere.
+5. Caveat: these are different organisms in ONE index. Cross-index
+   transfer is still untested.
