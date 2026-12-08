@@ -20,7 +20,7 @@
 # (%8 here is fine — queries read only the small sum vectors, not the TB
 #  matrices, so per-task I/O is light.)
 #
-#SBATCH -J km_sumquery
+#SBATCH -J km_sq
 #SBATCH -o km_sumquery.%A_%a.out
 #SBATCH -N 1
 #SBATCH -n 1
@@ -30,7 +30,20 @@
 
 set -euo pipefail
 
-GI="$PWD/logan_sums_work/TRANSCRIPTOMIC_INV"
+# INDEX override: name of the index dir. Resolution order:
+#   1. $PWD/logan_sums_work/<INDEX>            (local copy w/ sum vectors)
+#   2. /scratch/projects/BRC_analytics/logan_index_data/<INDEX>  (shared)
+# The shared location works for querying ONLY if its shards already carry
+# matrices/sum_<p>.vec — sumindex writes into the index tree itself, so an
+# index lacking sums must be rsynced into logan_sums_work first (the shared
+# project dir is not ours to mutate).
+INDEX="${INDEX:-TRANSCRIPTOMIC_INV}"
+if [ -d "$PWD/logan_sums_work/$INDEX" ]; then
+  GI="$PWD/logan_sums_work/$INDEX"
+else
+  GI="/scratch/projects/BRC_analytics/logan_index_data/$INDEX"
+fi
+echo "index: $GI"
 KMINDEX=$(find "$PWD/kmindex-install" -name kmindex -type f -executable | head -1)
 QUERY_FA="${QUERY_FA:-$PWD/queries.fa}"   # env override for supplemental panels
 # Per-shard output dir: kmindex REFUSES an existing -o directory
