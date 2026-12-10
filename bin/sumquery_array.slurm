@@ -37,7 +37,7 @@ set -euo pipefail
 # matrices/sum_<p>.vec — sumindex writes into the index tree itself, so an
 # index lacking sums must be rsynced into logan_sums_work first (the shared
 # project dir is not ours to mutate).
-INDEX="${INDEX:-TRANSCRIPTOMIC_INV}"
+INDEX="${INDEX:?FATAL: INDEX unset — submit with --export=ALL,INDEX=<name> (no default: silent wrong-index queries are indistinguishable from real results)}"
 if [ -d "$PWD/logan_sums_work/$INDEX" ]; then
   GI="$PWD/logan_sums_work/$INDEX"
 else

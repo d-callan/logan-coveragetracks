@@ -30,7 +30,7 @@ set -euo pipefail
 
 KMINDEX=$(find "$PWD/kmindex-install" -name kmindex -type f -executable | head -1)
 [ -n "$KMINDEX" ] || { echo "FATAL: no kmindex binary under $PWD/kmindex-install — wrong submit dir?" >&2; exit 1; }
-INDEX="${INDEX:-TRANSCRIPTOMIC_INV}"
+INDEX="${INDEX:?FATAL: INDEX unset — submit with --export=ALL,INDEX=<name> (no default: a silent wrong-index run skips all shards as 'already complete')}"
 GI="$PWD/logan_sums_work/$INDEX"
 SRC=/scratch/projects/BRC_analytics/logan_index_data/$INDEX
 if [ ! -f "$GI/index.json" ]; then
