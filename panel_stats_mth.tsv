@@ -1,0 +1,6 @@
+organism	n_pos	masked%	gc%	raw_mean	ctrl_mean	diff_mean	diff_std	cv250	snr250	clean_gene	clean_intergenic
+P. falciparum	23292286	6.4	19	459.5	450.5	+9.0	210.3	4.73	+0.31	+7.3	+9.8
+B. malayi	87151009	1.1	28	448.9	442.8	+6.1	182.1	8.76	+0.21	+3.4	+9.2
+A. fumigatus	29384766	2.0	49	428.4	427.5	+0.8	122.7	24.91	+0.13	+0.8	+0.9
+M. tuberculosis	4411508	0.0	66	429.3	426.5	+2.8	119.9	7.56	+0.51	+2.9	+2.3
+SARS-CoV-2	29879	0.1	38	530.8	431.1	+99.7	123.6	0.12	+12.29	+99.9	+89.0
