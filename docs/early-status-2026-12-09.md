@@ -136,21 +136,42 @@ sum-query target + dinuc-s2 control arrays complete; aggregated and rsynced (`tr
 
 ### Plasmodium on MTH vs the annotation-free trust yardstick (§2/Finding 2)
 
+Masked values (N-runs + `lc_mask` + 100%-AT, unmasked positions only) for consistency with §3:
+
 | metric | MTH | Pf-INV (fails) | SARS-CoV-2-VRL (passes) |
 |---|---|---|---|
-| FP floor (ctrl mean/25-mer) | 453 | ~44k | 3,688 |
-| genome-wide diff mean | +61 | +1,901 | +5,857 |
-| excess / FP floor | **0.13** | 0.04 | 1.59 |
-| excess / pos. diff_std | **0.18** | 0.08 | 7.5 |
-| 250 bp SNR | 1.76 | — | high |
-| 250 bp diff-window CV | 1.64 | — | 0.03 |
+| FP floor (ctrl mean/25-mer) | 451 | ~46k | 3,688 |
+| genome-wide diff mean | +9.0 | +1,901 | +5,857 |
+| excess / FP floor | **0.020** | 0.04 | 1.59 |
+| excess / pos. diff_std | **0.043** | 0.08 | 7.5 |
+| 250 bp SNR | 0.31 | 0.67 | 125 |
+| 250 bp diff-window CV | 4.73 | 2.17 | 0.03 |
 
-**Verdict: weak-positive, not gene-model-grade.** MTH sits in the same regime as Pf-INV — far below the
-"extreme depth clears the floor" bar. The one bright spot: 250 bp `diff` windows exceed control-floor
-spatial fluctuation (SNR 1.76 > 1), consistent with a real but low-prevalence signal (~2.3% of the bin
-at the mean excess; frac_positive = 0.53). GFF split adds a caveat: masked excess is *higher* in
-intergenic (+43) than in-gene (+29) positions — plasmodium's AT-rich UTRs/intergenic tracts carry much
-of it; chr5-vs-CDS quantitative comparison still pending.
+**Verdict: does not clear the noise floor.** On unmasked positions MTH plasmodium (+9.0) sits within
+the negative-control band (+1 to +6); the much larger *unmasked* excess (+61 mean, 250 bp SNR 1.76)
+was artifact — it lived in masked AT/low-complexity positions (see masked panel table below).
+Unmasked 250 bp windows still carry residual positives, but per the §3 masking results these cannot
+be trusted position-by-position.
+
+### Full MTH panel under the §3 masking stack (N-runs + `lc_mask` + 100%-AT)
+
+| organism | raw mean | ctrl mean | diff mean | pos. diff std | 250bp CV | 250bp SNR | masked% |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| *P. falciparum* | 459.5 | 450.5 | +9.0 | 210 | 4.73 | 0.31 | 6.4 |
+| *B. malayi* | 448.9 | 442.8 | +6.1 | 182 | 8.76 | 0.21 | 1.1 |
+| *A. fumigatus* | 428.4 | 427.5 | +0.8 | 123 | 24.91 | 0.13 | 2.0 |
+| *M. tuberculosis* | 429.3 | 426.5 | +2.8 | 120 | 7.56 | 0.51 | 0.0 |
+| **SARS-CoV-2** | 530.8 | 431.1 | **+99.7** | 124 | **0.12** | **12.29** | 0.1 |
+
+**The masking stack resolves the ambiguity both ways:**
+
+- *P. falciparum*'s apparent +61 unmasked excess collapses to **+9.0** — the excess lived almost
+  entirely in masked AT/low-complexity positions. On unmasked positions MTH plasmodium is
+  indistinguishable from the negative controls (+1 to +6).
+- **SARS-CoV-2 is a second clean genome-wide pass**, and the only one besides its VRL run:
+  excess +99.7 with uniform coverage (CV 0.12) and SNR 12.3. Biologically sensible — human
+  metatranscriptomes contain covid+ samples — and serves as an MTH bin sanity check.
+- The 250 bp SNR 1.76 "bright spot" was unmasked-window artifact; under the mask stack SNR is 0.31.
 
 ### Products built
 
