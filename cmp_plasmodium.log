@@ -1,0 +1,28 @@
+14 shared records for protist_plasmodium
+NC_000521.4: diff mean=+7,452 std=34,641
+NC_004318.2: diff mean=+7,096 std=34,133
+NC_004325.2: diff mean=+7,519 std=35,117
+NC_004326.2: diff mean=+7,897 std=36,097
+NC_004327.3: diff mean=+7,253 std=34,817
+NC_004328.3: diff mean=+7,023 std=34,472
+NC_004329.3: diff mean=+7,806 std=35,678
+NC_004330.2: diff mean=+8,046 std=36,670
+NC_004331.3: diff mean=+7,223 std=35,214
+NC_037280.1: diff mean=+7,171 std=34,908
+NC_037281.1: diff mean=+7,428 std=35,177
+NC_037282.1: diff mean=+7,663 std=36,029
+NC_037283.1: diff mean=+7,306 std=35,792
+NC_037284.1: diff mean=+7,705 std=36,026
+
+wrote 2916 gene rows to plasmodium_evidence.tsv
+top 10 by z:
+  z=   4.54  diff=  +42,675  PFC0605w
+  z=   3.94  diff=  +34,758  PFI1155w
+  z=   3.84  diff=  +35,870  MAL8P1.52
+  z=   3.66  diff=  +32,232  PFD0300w
+  z=   3.59  diff=  +30,132  PFD0485w
+  z=   3.30  diff=  +29,513  PFD0465c
+  z=   3.20  diff=  +26,816  PfPDI-8
+  z=   3.17  diff=  +32,341  PF07_0039
+  z=   3.16  diff=  +28,633  MAL8P1.128
+  z=   3.07  diff=  +26,710  MAL8P1.69

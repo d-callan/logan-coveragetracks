@@ -1,0 +1,22 @@
+8 shared records for fungi_aspergillus
+NC_007194.1: diff mean=+104 std=9,492
+NC_007195.1: diff mean=+103 std=9,529
+NC_007196.1: diff mean=+107 std=9,563
+NC_007197.1: diff mean=+234 std=10,032
+NC_007198.1: diff mean=+87 std=9,467
+NC_007199.1: diff mean=+110 std=9,619
+NC_007200.1: diff mean=+84 std=9,497
+NC_007201.1: diff mean=+94 std=9,353
+
+wrote 9787 gene rows to aspergillus_evidence.tsv
+top 10 by z:
+  z=  24.09  diff=  +19,266  AFUA_8G02230
+  z=  23.25  diff=  +55,435  AFUA_4G02100
+  z=  17.85  diff=  +12,230  AFUA_1G14540
+  z=  16.16  diff=  +29,438  AFUA_4G02350
+  z=  12.65  diff=   +8,192  rab7
+  z=  12.19  diff=  +22,537  AFUA_4G01850
+  z=  11.63  diff=   +8,527  AFUA_6G09356
+  z=  10.88  diff=   +5,886  AFUA_5G01710
+  z=   9.75  diff=   +7,077  AFUA_5G06790
+  z=   9.42  diff=   +4,981  act1

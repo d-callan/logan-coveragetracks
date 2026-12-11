@@ -25,3 +25,12 @@ bin/ucsc/
 panel_genomes/queries_panel_dinuc.fa
 panel_genomes/queries_panel_wdinuc.fa
 panel_genomes/queries_panel_wdinuc_s2.fa
+
+# lexicmap comparison data (665MB, copied from brc-tools) and windowed UCSC tracks
+lexicmap-plasmo/lexicmap_pf8_chr5/
+tracks-ucsc-plasmo/
+tracks-panel-vrl-vista/
+tracks-panelwdinuc-vista/
+tracks-panelwdinuc-s2-vista/
+# compiled control generator (rebuild: gcc -O2 -o bin/dinuc_shuffle bin/dinuc_shuffle.c)
+bin/dinuc_shuffle

@@ -80,8 +80,22 @@ for fp in files:
             lens[qry] = len(arr)
         shardsets.setdefault(qry, []).append(shard)
 
+def index_of(shard):
+    """index name = shard name minus all trailing _NN groups (large shards
+    can be sub-sharded, e.g. TRANSCRIPTOMIC_INV_24_0)"""
+    s = shard
+    while s.rsplit('_', 1)[-1].isdigit():
+        s = s.rsplit('_', 1)[0]
+    return s
+
+
 for qry in sorted(sums):
     shardmap = shardsets[qry]
+    # index name derived from shard names; warn if shards disagree
+    idx_names = {index_of(s) for s in shardmap}
+    index_label = idx_names.pop() if len(idx_names) == 1 else 'MIXED'
+    if index_label == 'MIXED':
+        print(f'WARNING {qry}: shards span multiple indexes: {sorted(idx_names)}')
     missing = nshards - len(shardmap)
     n = lens[qry]
     total = sums[qry]
@@ -93,7 +107,7 @@ for qry in sorted(sums):
         'n_shards': len(shardmap),
         'shards_missing_zero_filled': missing,
         'created': datetime.now(timezone.utc).isoformat(),
-        'source': 'kmindex sum-query over TRANSCRIPTOMIC_INV, k=25',
+        'source': f'kmindex sum-query over {index_label}, k=25',
         'meaning': 'per-position count of samples whose bloom filter hits the k-mer; '
                    'breadth not expression; includes bloom-FP background',
     }
