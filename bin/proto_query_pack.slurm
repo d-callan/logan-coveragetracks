@@ -68,17 +68,24 @@ if [ -d "$OUT" ]; then
   echo "removing incomplete output dir $OUT (no sentinel)"
   rm -rf "$OUT"
 fi
+# kmindex will not create nested output dirs — a missing $OUT makes the
+# query report "Done" yet write no json (verified 2026-12-15 batch 1227838).
+mkdir -p "$OUT"
 echo "task ${SLURM_ARRAY_TASK_ID:-manual} -> $SHARD  query: $TAG"
 echo "start: $(date)"
 
 "$KMINDEX" query -i "$GI" -n "$SHARD" -q "$QUERY_FA" \
     -r 0 --format json -o "$OUT" -t 1
 
+# the query writes one json into $OUT — locate by glob, do not assume the
+# filename equals the shard name
+JSON=$(ls "$OUT"/*.json | head -1)
+
 # pack immediately: JSON is ~90x larger than the packed bitmatrix and only
 # the bitmatrix is needed downstream (eval engine unpacks on demand)
-python3 "$PWD/bin/pack_kmindex_json.py" "$OUT/$SHARD.json" "$PACK" \
+python3 "$PWD/bin/pack_kmindex_json.py" "$JSON" "$PACK" \
     --query-fasta "$QUERY_FA" --shard "$SHARD"
 
-rm -f "$OUT/$SHARD.json"
+rm -f "$OUT"/*.json
 touch "$OUT/pack.done"
 echo "done: $(date)"
