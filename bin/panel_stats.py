@@ -95,14 +95,20 @@ def main():
         if not tg:
             continue
         genes = gffs[org]
-        R, C, D, DW, CW, DG, DI = [], [], [], [], [], [], []
-        n_pos = n_masked = gc_num = 0
+        # streaming scalar accumulators: at genome-panel scale, concatenating
+        # per-position arrays (R/C/D/DW/CW/DG/DI as float64) peaks at ~7 GB
+        # per organism and can OOM the host; running sum/sumsq/count keeps
+        # peak near one record's transient (~1 GB) with identical stats.
+        r_sum = c_sum = d_sum = d_sumsq = 0.0
+        dw_sum = dw_sumsq = cw_sum = cw_sumsq = 0.0
+        dg_sum = di_sum = 0.0
+        n_pos = n_masked = gc_num = n_dw = n_cw = n_dg = n_di = 0
         for f in tg:
             acc = os.path.basename(f)[:-4].split('|', 1)[1]
             cf = os.path.join(args.control_dir, f'DCTRL_{org}|{acc}.npy')
             key = next((k for k in seqs if k.endswith('|' + acc)), None)
-            t = np.load(f).astype(np.float64)
-            c = np.load(cf).astype(np.float64)
+            t = np.load(f)
+            c = np.load(cf)
             if len(t) != len(c):
                 print(f'skip {acc}: length mismatch', file=sys.stderr)
                 continue
@@ -117,32 +123,48 @@ def main():
             n_masked += int(m.sum())
             a = np.frombuffer(seq.encode(), dtype=np.uint8)
             gc_num += int(((a == 71) | (a == 67)).sum())
-            d = t - c
-            R.append(t[u])
-            C.append(c[u])
-            D.append(d[u])
-            DW.append(window_means(d, u))
-            CW.append(window_means(c, u))
+            d = t.astype(np.int32) - c.astype(np.int32)
+            du = d[u].astype(np.float64)
+            r_sum += float(t[u].sum())
+            c_sum += float(c[u].sum())
+            d_sum += float(du.sum())
+            d_sumsq += float(du.dot(du))
+            wm_d = window_means(d, u)
+            if len(wm_d):
+                dw_sum += float(wm_d.sum())
+                dw_sumsq += float(wm_d.dot(wm_d))
+                n_dw += len(wm_d)
+            wm_c = window_means(c, u)
+            if len(wm_c):
+                cw_sum += float(wm_c.sum())
+                cw_sumsq += float(wm_c.dot(wm_c))
+                n_cw += len(wm_c)
             # gene spans on k-mer coordinates (positions are 25-mer starts)
             base = acc.split('.')[0]
             gm = np.zeros(len(t), bool)
             for chrom, s, e, *_ in genes:
                 if chrom == base:
                     gm[max(0, s):min(len(t), e)] = True
-            DG.append(d[gm & u])
-            DI.append(d[~gm & u])
-        R = np.concatenate(R)
-        C = np.concatenate(C)
-        D = np.concatenate(D)
-        DW = np.concatenate(DW)
-        CW = np.concatenate(CW)
-        DG = np.concatenate(DG)
-        DI = np.concatenate(DI)
+            dg = d[gm & u]
+            di = d[~gm & u]
+            dg_sum += float(dg.sum())
+            di_sum += float(di.sum())
+            n_dg += len(dg)
+            n_di += len(di)
+        n_unmasked = n_pos - n_masked
+        d_mean = d_sum / n_unmasked
+        d_std = np.sqrt(d_sumsq / n_unmasked - d_mean ** 2)
+        dw_mean = dw_sum / n_dw if n_dw else float('nan')
+        dw_std = (np.sqrt(dw_sumsq / n_dw - dw_mean ** 2)
+                  if n_dw else float('nan'))
+        cw_std = (np.sqrt(cw_sumsq / n_cw - (cw_sum / n_cw) ** 2)
+                  if n_cw else float('nan'))
         row = (ORG_LABEL[org], n_pos, 100 * n_masked / n_pos,
-               100 * gc_num / n_pos, R.mean(), C.mean(), D.mean(), D.std(),
-               DW.std() / DW.mean() if DW.mean() > 0 else float('nan'),
-               DW.mean() / CW.std(), DG.mean() if len(DG) else float('nan'),
-               DI.mean() if len(DI) else float('nan'))
+               100 * gc_num / n_pos, r_sum / n_unmasked, c_sum / n_unmasked,
+               d_mean, d_std,
+               dw_std / dw_mean if dw_mean > 0 else float('nan'),
+               dw_mean / cw_std, dg_sum / n_dg if n_dg else float('nan'),
+               di_sum / n_di if n_di else float('nan'))
         line = ('%s\t%d\t%.1f\t%.0f\t%.1f\t%.1f\t%+.1f\t%.1f\t%.2f\t%+.2f\t%+.1f\t%+.1f'
                 % row)
         print(line)

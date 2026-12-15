@@ -20,6 +20,8 @@ panel_genomes/queries_panel.fa
 
 # large derived panel artifacts (regenerable)
 tracks-panel-vista/
+tracks-panel-human/
+tracks-panelwdinuc-human/
 bedgraph-out/
 bin/ucsc/
 panel_genomes/queries_panel_dinuc.fa
