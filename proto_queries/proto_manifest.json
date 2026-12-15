@@ -1,0 +1,335 @@
+{
+  "chrom": "NC_004325.2",
+  "chrom_len": 640851,
+  "k": 25,
+  "stride": 25,
+  "files": {
+    "test_preflight.fa": {
+      "n_records": 10
+    },
+    "scout_markers.fa": {
+      "n_records": 7
+    },
+    "chr5_grid25.fa": {
+      "n_records": 51268
+    },
+    "chr5_loci_1bp.fa": {
+      "n_records": 26098
+    }
+  },
+  "markers": [
+    {
+      "record_id": "marker_pf_k13",
+      "source": "queries.fa:pf_k13",
+      "len": 3278
+    },
+    {
+      "record_id": "marker_DHFR_TS",
+      "gff_name": "DHFR-TS",
+      "gene_id": "gene798",
+      "chrbase": "NC_004318",
+      "accession": "NC_004318.2",
+      "start0": 755068,
+      "end": 756895,
+      "len": 1827
+    },
+    {
+      "record_id": "marker_PfCRT",
+      "gff_name": "PfCRT",
+      "gene_id": "gene1635",
+      "chrbase": "NC_004328",
+      "accession": "NC_004328.3",
+      "start0": 458599,
+      "end": 461695,
+      "len": 3096
+    },
+    {
+      "record_id": "marker_MSP1",
+      "gff_name": "MSP1",
+      "gene_id": "gene2488",
+      "chrbase": "NC_004330",
+      "accession": "NC_004330.2",
+      "start0": 1201801,
+      "end": 1206964,
+      "len": 5163
+    },
+    {
+      "record_id": "marker_MSP10",
+      "gff_name": "MSP10",
+      "gene_id": "gene1413",
+      "chrbase": "NC_004327",
+      "accession": "NC_004327.3",
+      "start0": 851374,
+      "end": 852952,
+      "len": 1578
+    },
+    {
+      "record_id": "marker_PFI1155w",
+      "gff_name": "PFI1155w",
+      "gene_id": "gene2421",
+      "chrbase": "NC_004330",
+      "accession": "NC_004330.2",
+      "start0": 956594,
+      "end": 957825,
+      "len": 1231
+    },
+    {
+      "record_id": "marker_PFC0605w",
+      "gff_name": "PFC0605w",
+      "gene_id": "gene526",
+      "chrbase": "NC_000521",
+      "accession": "NC_000521.4",
+      "start0": 583233,
+      "end": 583977,
+      "len": 744
+    }
+  ],
+  "loci": [
+    {
+      "tag": "PFA_0310c",
+      "category": "positive_multiexon",
+      "query_span": [
+        264946,
+        269912
+      ],
+      "partial": false,
+      "gene_name": "PFA_0310c",
+      "gene_id": "gene60",
+      "gene_span": [
+        265446,
+        269412
+      ],
+      "cds": [
+        [
+          265446,
+          265776
+        ],
+        [
+          265912,
+          266211
+        ],
+        [
+          266354,
+          269412
+        ]
+      ],
+      "introns": [
+        [
+          265776,
+          265912
+        ],
+        [
+          266211,
+          266354
+        ]
+      ],
+      "n_records": 4942
+    },
+    {
+      "tag": "RESA",
+      "category": "positive_multiexon",
+      "query_span": [
+        98551,
+        103015
+      ],
+      "partial": false,
+      "gene_name": "RESA",
+      "gene_id": "gene21",
+      "gene_span": [
+        99051,
+        102515
+      ],
+      "cds": [
+        [
+          99051,
+          99246
+        ],
+        [
+          99452,
+          102515
+        ]
+      ],
+      "introns": [
+        [
+          99246,
+          99452
+        ]
+      ],
+      "n_records": 4440
+    },
+    {
+      "tag": "PFA_0665w_5p",
+      "category": "positive_multiexon",
+      "query_span": [
+        531200,
+        535600
+      ],
+      "partial": true,
+      "gene_name": "PFA_0665w",
+      "gene_id": "gene132",
+      "gene_span": [
+        528828,
+        538073
+      ],
+      "cds": [
+        [
+          528828,
+          531787
+        ],
+        [
+          531896,
+          533215
+        ],
+        [
+          533373,
+          536181
+        ],
+        [
+          536456,
+          538073
+        ]
+      ],
+      "introns": [
+        [
+          531787,
+          531896
+        ],
+        [
+          533215,
+          533373
+        ],
+        [
+          536181,
+          536456
+        ]
+      ],
+      "n_records": 4376
+    },
+    {
+      "tag": "PFA_0615w",
+      "category": "artifact_outlier",
+      "query_span": [
+        487148,
+        488835
+      ],
+      "partial": false,
+      "gene_name": "PFA_0615w",
+      "gene_id": "gene123",
+      "gene_span": [
+        487648,
+        488335
+      ],
+      "cds": [
+        [
+          487648,
+          487735
+        ],
+        [
+          487855,
+          488335
+        ]
+      ],
+      "introns": [
+        [
+          487735,
+          487855
+        ]
+      ],
+      "n_records": 1663
+    },
+    {
+      "tag": "PFA_0660w",
+      "category": "artifact_outlier",
+      "query_span": [
+        522028,
+        524801
+      ],
+      "partial": false,
+      "gene_name": "PFA_0660w",
+      "gene_id": "gene131",
+      "gene_span": [
+        522528,
+        524301
+      ],
+      "cds": [
+        [
+          522528,
+          522639
+        ],
+        [
+          522867,
+          522999
+        ],
+        [
+          523117,
+          523517
+        ],
+        [
+          523735,
+          524301
+        ]
+      ],
+      "introns": [
+        [
+          522639,
+          522867
+        ],
+        [
+          522999,
+          523117
+        ],
+        [
+          523517,
+          523735
+        ]
+      ],
+      "n_records": 2749
+    },
+    {
+      "tag": "28S_rRNA",
+      "category": "conserved_rrna",
+      "query_span": [
+        478427,
+        480427
+      ],
+      "partial": true,
+      "gene_name": "28S rRNA",
+      "gene_id": "gene121",
+      "gene_span": [
+        478427,
+        482531
+      ],
+      "cds": [],
+      "introns": [],
+      "n_records": 1976
+    },
+    {
+      "tag": "intergenic_1",
+      "category": "intergenic",
+      "query_span": [
+        514000,
+        517000
+      ],
+      "partial": false,
+      "n_records": 2976
+    },
+    {
+      "tag": "intergenic_2",
+      "category": "intergenic",
+      "query_span": [
+        459000,
+        462000
+      ],
+      "partial": false,
+      "n_records": 2976
+    }
+  ],
+  "grid": {
+    "positions": 25634,
+    "groups": [
+      "chr5",
+      "dctrl"
+    ],
+    "n_records": 51268
+  }
+}
