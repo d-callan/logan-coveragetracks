@@ -68,9 +68,10 @@ if [ -d "$OUT" ]; then
   echo "removing incomplete output dir $OUT (no sentinel)"
   rm -rf "$OUT"
 fi
-# kmindex will not create nested output dirs — a missing $OUT makes the
-# query report "Done" yet write no json (verified 2026-12-15 batch 1227838).
-mkdir -p "$OUT"
+# kmindex -o semantics (verified 2026-12-15): the output dir must NOT exist
+# (CheckFailedError "Directory already exists"), but its parent MUST — a
+# missing parent makes the query report "Done" yet write no json.
+mkdir -p "$(dirname "$OUT")"
 echo "task ${SLURM_ARRAY_TASK_ID:-manual} -> $SHARD  query: $TAG"
 echo "start: $(date)"
 
