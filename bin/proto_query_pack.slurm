@@ -54,6 +54,9 @@ else
   SHARD="$SHARDS"
 fi
 TAG=$(basename "$QUERY_FA" .fa)
+# packer lives in the repo checkout, which need not equal the workdir
+PACKER="${PACKER:-$PWD/bin/pack_kmindex_json.py}"
+[ -f "$PACKER" ] || { echo "FATAL: packer not found at $PACKER (set PACKER)"; exit 1; }
 OUTROOT="${OUTROOT:-$PWD/proto_query_out}"
 OUT="$OUTROOT/$INDEX/$TAG/$SHARD"
 PACKDIR="${PACKDIR:-$PWD/proto_packed/$INDEX}"
@@ -84,7 +87,7 @@ JSON=$(ls "$OUT"/*.json | head -1)
 
 # pack immediately: JSON is ~90x larger than the packed bitmatrix and only
 # the bitmatrix is needed downstream (eval engine unpacks on demand)
-python3 "$PWD/bin/pack_kmindex_json.py" "$JSON" "$PACK" \
+python3 "$PACKER" "$JSON" "$PACK" \
     --query-fasta "$QUERY_FA" --shard "$SHARD"
 
 rm -f "$OUT"/*.json
