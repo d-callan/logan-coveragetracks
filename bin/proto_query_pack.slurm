@@ -91,7 +91,8 @@ for QF in "${QFILES[@]}"; do
   OUT="$OUTROOT/$INDEX/$TAG/$SHARD"
   PACK="$PACKDIR/${SHARD}_${TAG}.npz"
 
-  if [ -f "$OUT/pack.done" ]; then
+  if [ -f "$OUT/pack.done" ] || [ -f "$PACK" ]; then
+    # npz implies pack completed even if the sentinel dir was deleted
     echo "$SHARD/$TAG already packed, skipping"
     continue
   fi
