@@ -11,6 +11,13 @@
 # the comma-separated $SHARDS env var (or a literal shard name for a single
 # manual run: sbatch --export=ALL,INDEX=...,SHARDS=TRANSCRIPTOMIC_HUMAN_7).
 #
+# GOTCHA (burned 2026-12-17): sbatch --export comma-splits its own value, so
+# SHARDS=a,b,c inside --export arrives as SHARDS=a. Every task then took the
+# literal-shard branch and ran the SAME shard concurrently — racing tasks
+# rm -rf'd each other's chunk OUT dirs mid-write → 0-byte JSON at pack.
+# Pass SHARDS as a FILE PATH, or `export SHARDS` first and use plain
+# --export=ALL. Never embed a comma list in --export.
+#
 # CHUNKED QUERIES (required for large query FASTAs on big shards — a single
 # -r 0 query on chr5_grid25 x TRANSCRIPTOMIC_HUMAN_23_0 was OOM-killed at
 # ~225 GB, job 1240519): pass a glob of chunk FASTAs made by
@@ -102,8 +109,12 @@ for QF in "${QFILES[@]}"; do
       -r 0 --format json -o "$OUT" -t 1
 
   # the query writes one json into $OUT — locate by glob, do not assume the
-  # filename equals the shard name
+  # filename equals the shard name. -s catches both a missing file (glob
+  # unmatched -> ls prints cwd) and a 0-byte file (e.g. a concurrent task
+  # rewrote this OUT dir); a bad path here would otherwise die deep inside
+  # the packer with an opaque JSONDecodeError.
   JSON=$(ls "$OUT"/*.json | head -1)
+  [ -s "$JSON" ] || { echo "FATAL: kmindex produced no/empty JSON in $OUT"; exit 1; }
 
   # pack immediately: JSON is ~90x larger than the packed bitmatrix and only
   # the bitmatrix is needed downstream (eval engine unpacks on demand)
