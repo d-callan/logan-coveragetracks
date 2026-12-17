@@ -22,8 +22,9 @@
 #SBATCH -n 1
 #SBATCH -c 2
 #SBATCH -t 4:00:00
-#SBATCH --mem=16G
 #SBATCH -p gg          # adjust if needed
+# NB: no --mem — gg allocates whole nodes; a per-job memory request is
+# rejected with "Memory specification can not be satisfied".
 
 set -euo pipefail
 
