@@ -5,11 +5,23 @@
 # the multi-GB JSON into a compact bitmatrix .npz and delete the JSON.
 #
 # Submit from the workdir containing logan_sums_work/ + kmindex-install/:
-#   sbatch --export=ALL,INDEX=TRANSCRIPTOMIC_HUMAN,QUERY_FA=$PWD/proto_queries/chr5_grid25.fa \
+#   sbatch --export=ALL,INDEX=TRANSCRIPTOMIC_HUMAN,QUERY_FA='$PWD/proto_queries/chr5_grid25.fa' \
 #          --array=0-<N-1> proto_query_pack.slurm
 # where --array selects among the shards listed in $SHARDS (newline file) or
 # the comma-separated $SHARDS env var (or a literal shard name for a single
 # manual run: sbatch --export=ALL,INDEX=...,SHARDS=TRANSCRIPTOMIC_HUMAN_7).
+#
+# CHUNKED QUERIES (required for large query FASTAs on big shards — a single
+# -r 0 query on chr5_grid25 x TRANSCRIPTOMIC_HUMAN_23_0 was OOM-killed at
+# ~225 GB, job 1240519): pass a glob of chunk FASTAs made by
+# proto_split_fasta.py instead of a single file, e.g.
+#   QUERY_FA='/path/proto_queries_chunks/chr5_grid25__c*.fa'
+# Each chunk gets its own OUT dir / pack npz / pack.done sentinel named by
+# its basename (<TAG>__c<NN>), so interrupted tasks resume per-chunk. Set
+# MERGE_TAG=chr5_grid25 to also merge the chunk npzs into the single
+# <SHARD>_chr5_grid25.npz that proto_eval_cooccur.py loads (via
+# proto_merge_chunks.py; MERGER env overrides its path, default
+# $PWD/bin/proto_merge_chunks.py).
 #
 # IMPORTANT for TRANSCRIPTOMIC_HUMAN: one shard's query JSON is ~2.4 GB at
 # 25.6k k-mers; tasks are I/O + python-bound. Use %4 throttle and keep the
@@ -41,7 +53,12 @@ else
 fi
 echo "index: $GI"
 KMINDEX=$(find "$PWD/kmindex-install" -name kmindex -type f -executable | head -1)
-[ -f "$QUERY_FA" ] || { echo "FATAL: $QUERY_FA missing — run proto_make_queries.py"; exit 1; }
+# QUERY_FA may be a literal .fa path or a glob of chunk FASTAs — expand it
+# here (compute node), not on the login node, so pass the pattern quoted
+shopt -s nullglob
+QFILES=( $QUERY_FA )
+[ ${#QFILES[@]} -gt 0 ] || { echo "FATAL: no FASTA matches '$QUERY_FA'"; exit 1; }
+echo "query files: ${#QFILES[@]}"
 
 # resolve SHARD: array index into shard list, or literal name
 if [ -f "$SHARDS" ]; then
@@ -54,43 +71,54 @@ elif [ "${SHARDS#*,}" != "$SHARDS" ]; then
 else
   SHARD="$SHARDS"
 fi
-TAG=$(basename "$QUERY_FA" .fa)
 # packer lives in the repo checkout, which need not equal the workdir
 PACKER="${PACKER:-$PWD/bin/pack_kmindex_json.py}"
 [ -f "$PACKER" ] || { echo "FATAL: packer not found at $PACKER (set PACKER)"; exit 1; }
+MERGER="${MERGER:-$PWD/bin/proto_merge_chunks.py}"
 OUTROOT="${OUTROOT:-$PWD/proto_query_out}"
-OUT="$OUTROOT/$INDEX/$TAG/$SHARD"
 PACKDIR="${PACKDIR:-$PWD/proto_packed/$INDEX}"
-PACK="$PACKDIR/${SHARD}_${TAG}.npz"
 mkdir -p "$PACKDIR"
 
-if [ -f "$OUT/pack.done" ]; then
-  echo "$SHARD/$TAG already packed, skipping"
-  exit 0
+for QF in "${QFILES[@]}"; do
+  TAG=$(basename "$QF" .fa)
+  OUT="$OUTROOT/$INDEX/$TAG/$SHARD"
+  PACK="$PACKDIR/${SHARD}_${TAG}.npz"
+
+  if [ -f "$OUT/pack.done" ]; then
+    echo "$SHARD/$TAG already packed, skipping"
+    continue
+  fi
+  if [ -d "$OUT" ]; then
+    echo "removing incomplete output dir $OUT (no sentinel)"
+    rm -rf "$OUT"
+  fi
+  # kmindex -o semantics (verified 2026-12-15): the output dir must NOT exist
+  # (CheckFailedError "Directory already exists"), but its parent MUST — a
+  # missing parent makes the query report "Done" yet write no json.
+  mkdir -p "$(dirname "$OUT")"
+  echo "task ${SLURM_ARRAY_TASK_ID:-manual} -> $SHARD  query: $TAG  start: $(date)"
+
+  "$KMINDEX" query -i "$GI" -n "$SHARD" -q "$QF" \
+      -r 0 --format json -o "$OUT" -t 1
+
+  # the query writes one json into $OUT — locate by glob, do not assume the
+  # filename equals the shard name
+  JSON=$(ls "$OUT"/*.json | head -1)
+
+  # pack immediately: JSON is ~90x larger than the packed bitmatrix and only
+  # the bitmatrix is needed downstream (eval engine unpacks on demand)
+  python3 "$PACKER" "$JSON" "$PACK" \
+      --query-fasta "$QF" --shard "$SHARD"
+
+  rm -f "$OUT"/*.json
+  touch "$OUT/pack.done"
+done
+
+# optional: merge per-chunk npzs into the single npz the eval engine loads
+if [ -n "${MERGE_TAG:-}" ]; then
+  [ -f "$MERGER" ] || { echo "FATAL: merger not found at $MERGER"; exit 1; }
+  python3 "$MERGER" --packed-dir "$PACKDIR" --shard "$SHARD" \
+      --tag-prefix "$MERGE_TAG"
 fi
-if [ -d "$OUT" ]; then
-  echo "removing incomplete output dir $OUT (no sentinel)"
-  rm -rf "$OUT"
-fi
-# kmindex -o semantics (verified 2026-12-15): the output dir must NOT exist
-# (CheckFailedError "Directory already exists"), but its parent MUST — a
-# missing parent makes the query report "Done" yet write no json.
-mkdir -p "$(dirname "$OUT")"
-echo "task ${SLURM_ARRAY_TASK_ID:-manual} -> $SHARD  query: $TAG"
-echo "start: $(date)"
 
-"$KMINDEX" query -i "$GI" -n "$SHARD" -q "$QUERY_FA" \
-    -r 0 --format json -o "$OUT" -t 1
-
-# the query writes one json into $OUT — locate by glob, do not assume the
-# filename equals the shard name
-JSON=$(ls "$OUT"/*.json | head -1)
-
-# pack immediately: JSON is ~90x larger than the packed bitmatrix and only
-# the bitmatrix is needed downstream (eval engine unpacks on demand)
-python3 "$PACKER" "$JSON" "$PACK" \
-    --query-fasta "$QUERY_FA" --shard "$SHARD"
-
-rm -f "$OUT"/*.json
-touch "$OUT/pack.done"
 echo "done: $(date)"
